@@ -14,15 +14,23 @@ button:hover svg,button:focus-visible svg{transform:scaleX(.95) skewY(-4deg);fil
 <linearGradient id="paper"><stop stop-color="#dbd2c1"/><stop offset=".05" stop-color="#fcf8ec"/><stop offset=".7" stop-color="#f6f0e4"/><stop offset="1" stop-color="#fffdf5"/></linearGradient>
 <linearGradient id="orange" x2="0" y2="1"><stop stop-color="#e48b37"/><stop offset=".6" stop-color="#be5618"/><stop offset="1" stop-color="#88310a"/></linearGradient>
 <filter id="grain"><feTurbulence baseFrequency=".72" numOctaves="3" type="fractalNoise"/><feColorMatrix type="saturate" values="0"/></filter>
-<g id="helmet" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.15">
-<path d="M4 35Q-2 21 4 11Q9 2 21 2Q35 2 40 16L42 26L39 43L16 37Z"/>
-<path d="M39.5 16L22 15Q17 15 20 21Q26 27 42 26M24 19L40 20M40 31L29 29L38 36M5 12L9 14L14 4M9 33L15 29L24 33M26 8L32 9"/>
-<circle cx="17" cy="18" r="2.2"/><circle cx="9" cy="27" r="1.6"/>
-</g></defs>
+<linearGradient id="foil" x1="0" y1="0" x2=".85" y2="1">
+<stop stop-color="#85643e"/><stop offset=".35" stop-color="#b49861"/><stop offset=".56" stop-color="#917044"/><stop offset=".85" stop-color="#ba9c65"/><stop offset="1" stop-color="#84603c"/>
+</linearGradient>
+<path id="opln" fill-rule="evenodd" d="M12 0H40L24 37H-4ZM17 6L6 31H19L30 6Z
+M47 0H76L64 26H48L45 32L35 36ZM52 6L46 20H59L66 6Z
+M26 44C55 31 75 32 48 52Q59 39 26 44Z
+M31 48L40 46L28 74H48L45 80H17Z
+M51 80L67 43H75L81 68L92 43H100L84 80H76L70 55L59 80Z"/>
+</defs>
 <path d="M4 8H101Q119 8 119 27V56Q119 77 101 77H5Z" fill="url(#orange)"/>
 <rect x="7" y="11" width="110" height="62" rx="14" filter="url(#grain)" opacity=".16"/>
 <path d="M1 2Q35 4 85 0Q105 0 105 21V54Q105 74 86 74L1 79Z" fill="url(#paper)" stroke="#fffaf0"/>
-<g stroke="#a08956" transform="translate(15 15) rotate(-4 37 22)"><use href="#helmet" x="35" y="-1" fill="#faf5e9"/><use href="#helmet" fill="#f8f3e7"/></g></svg></button></main>
+<g transform="translate(25 13) scale(.625)">
+<use href="#opln" x="1.35" y="1.8" fill="#fffefa"/>
+<use href="#opln" y="-.85" fill="#62482a" opacity=".75"/>
+<use href="#opln" fill="url(#foil)"/>
+</g></svg></button></main>
 <script>
 const box=document.querySelector('main'),tab=document.querySelector('button'),book=document.querySelector('iframe'),[base,topSheet]=document.querySelectorAll('canvas'),paper=document.createElement('canvas');
 let W,H,D,R,N,A,B,C,p=0,drag=null,busy=false,seed,ac,noise,last=0;
@@ -51,20 +59,6 @@ function init(){
  press(g,()=>g.stroke(),1.65)}
  g.save();g.beginPath();for(let z of C)g.lineTo(z.x,z.y);
  g.setLineDash([R*.105,R*.091]);g.lineWidth=1.12;g.strokeStyle='#76644d89';g.stroke();g.restore();
- // Recessed double octagon and interlocking driver initials.
- g.save();
- const stamp=Math.min(W*.108,H*.195);
- g.translate(W-stamp*.76,H-stamp*.74);
- g.scale(stamp/160,stamp/160);g.translate(-87,-107);
- const rim=new Path2D('M54 29H120L166 75V140L120 186H54L8 140V75Z M57 36H117L159 78V137L117 179H57L15 137V78Z');
- const monogram=new Path2D('M32 102L51 62H79L60 102Z M41 96H56L69 69H55Z M76 100L94 62H123L109 92H88L86 96Z M91 86L99 69H113L105 86Z M65 109Q86 99 97 101Q111 103 87 120Q95 106 65 109Z M53 148L69 114H77L62 147H87L84 154H58Z M87 148L106 109H114L121 141L136 109H144L123 154H116L108 122L96 148Z');
- g.lineJoin='round';
- for(const [path,width] of [[rim,1.8],[monogram,1.15]]){
-  g.save();g.translate(1.55,2);g.strokeStyle='#fffdf0cb';g.lineWidth=width+1;g.stroke(path);g.restore();
-  g.save();g.shadowColor='#4e3d2866';g.shadowBlur=1.4*D;g.shadowOffsetY=-.7*D;
-  g.strokeStyle='#665a484f';g.lineWidth=width;g.stroke(path);g.restore();
- }
- g.fillStyle='#64533723';g.fill(monogram,'evenodd');g.restore();
  paint()
 }
 function press(g,fn,w){g.save();g.lineWidth=w;g.translate(1,1.4);g.fillStyle=g.strokeStyle='#fffdf1bd';fn();g.translate(-1,-1.4);g.fillStyle=g.strokeStyle='#62523b46';fn();g.restore()}
