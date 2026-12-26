@@ -3313,6 +3313,51 @@
       letter-spacing:-.15cqw;transform:rotate(-3deg);text-shadow:0 .18cqw .1cqw #ffdeaa80
     }
     .rear-script:after {content:"";display:block;width:29%;height:.85cqw;margin:.65cqw auto;border-top:.28cqw solid;border-radius:50%;transform:rotate(-1deg)}
+      /* The printed linen stems enter the exposed fore-edge, under the top board. */
+    .cover-peek-tabs {z-index:4}
+    .cover-peek-tab {
+      left:97.15%;width:7.8%;padding-left:.9%;
+      border-radius:0 15% 15% 0;
+      background:linear-gradient(90deg,#4b3019,#b7a17c 14%,transparent 16%);
+      filter:drop-shadow(.12cqw .3cqw .23cqw #2e160b70)
+    }
+    .cover-peek-tab::before {
+      content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+      background:linear-gradient(90deg,#261407a6,#351b0a45 14%,transparent 35%);
+      box-shadow:inset 0 .14cqw .12cqw #fff4d440,inset 0 -.22cqw .16cqw #2915074d;
+      border-radius:inherit;
+    }
+    .rear .cover-peek-tab {left:-4.95%;padding-left:0;padding-right:.9%;background:linear-gradient(270deg,#4b3019,#b7a17c 14%,transparent 16%);border-radius:15% 0 0 15%}
+    .rear .cover-peek-tab::before {transform:scaleX(-1);border-radius:0 15% 15% 0}
+    .cover-peek-tab:hover,.cover-peek-tab:focus-visible,.rear .cover-peek-tab:hover {transform:scaleX(1.06);transform-origin:left}
+    .rear .cover-peek-tab:hover,.rear .cover-peek-tab:focus-visible {transform-origin:right}
+    .page-corner {
+      position:absolute;z-index:27;bottom:0;width:11%;height:15%;
+      background:none;border:0;cursor:pointer;touch-action:manipulation;
+      clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+    }
+    #previous-corner {left:3.5%;clip-path:polygon(0 0,35% 0,100% 70%,100% 100%,0 100%)}
+    #next-corner {right:3.5%;clip-path:polygon(65% 0,100% 0,100% 100%,0 100%,0 70%)}
+    .page-corner:focus-visible {background:radial-gradient(ellipse at bottom,#ffc56877,transparent)}
+    .is-turning .page-corner,.projector-open .page-corner,.screening-active .page-corner {pointer-events:none}
+    .page-corner[data-end]::after {
+      content:"";position:absolute;bottom:0;right:18%;width:42%;aspect-ratio:1;
+      background:linear-gradient(135deg,#ecdaba 8%,#fffae4 39%,#aa8350 49%,#885c37 50%,#bfa47d 57%,#ecd7b2 80%,#976344);
+      clip-path:polygon(0 0,27% 5%,55% 4%,100% 0,96% 56%,89% 84%,74% 94%,0 100%,4% 54%);
+      border-radius:4% 0 0 0;transform-origin:bottom right;transform:scale(0);
+      transition:transform .24s ease-out;box-shadow:inset 2px 2px 6px #64361155
+    }
+    #previous-corner::after {right:auto;left:18%;transform-origin:bottom left;scale:-1 1;translate:100%}
+    .page-corner[data-end]:is(:hover,:focus-visible)::after {transform:scale(1)}
+    @media (prefers-reduced-motion:reduce) {.page-corner::after {transition:none!important}}
+
+    .cover-peek-tabs:after {
+      content:"";position:absolute;top:8%;bottom:8%;right:2.71%;width:.56%;
+      background:linear-gradient(90deg,#ffecbbad,#f9db9d,#72421e75);
+      box-shadow:.12cqw 0 .25cqw #38180157;pointer-events:none
+    }
+    .rear .cover-peek-tabs:after {right:auto;left:2.71%;transform:scaleX(-1)}
+    .binding-in-motion .cover-peek-tabs:after {visibility:hidden}
   </style>
 </head>
 <body class="year-2026">
@@ -4063,6 +4108,8 @@
       </div>
 
       <!-- 3D Flip Transition Layer -->
+      <button id="previous-corner" class="page-corner" type="button" aria-label="上一页"></button>
+      <button id="next-corner" class="page-corner" type="button" aria-label="下一页"></button>
       <div id="page-flip-sheet" data-testid="page-turn-layer" data-demo-id="page-turn-layer"></div>
 
       <!-- 4-Year Right-Edge Stitched Linen Index Tabs -->
@@ -5970,7 +6017,47 @@
       // StPageFlip geometry drives both faces. The live spread remains in place.
       // A temporary, inert copy of the incoming page lives in a shadow tree so
       // IDs, event handlers and the projector always belong to the real book.
-      function turnLeaf(next, forward, done) {
+      const leaves = spreads.map(el => el.id.slice(-4));
+      const corners = Array.from(stageBook.querySelectorAll('.page-corner'));
+      let peek = null;
+      function syncCorners() {
+        corners.forEach(btn => {
+          const forward = btn.id === 'next-corner';
+          const dest = leaves[leaves.indexOf(activeYear) + (forward ? 1 : -1)];
+          btn.toggleAttribute('data-end', !dest);
+          btn.setAttribute('aria-label', dest ? '翻至 ' + dest + ' 年' : forward ? '合到封底' : '合到封面');
+        });
+      }
+      function clearPeek() {
+        if (peek) peek.finish();
+      }
+      corners.forEach(btn => {
+        const forward = btn.id === 'next-corner';
+        function destination() { return leaves[leaves.indexOf(activeYear) + (forward ? 1 : -1)]; }
+        function available() {
+          return isBookOpen && !activeFold && !caseMotion && !dragState && !currentReelKey && !isAnimatingTransition;
+        }
+        function lift() {
+          const dest = destination();
+          if (!available() || !dest || reduceMotion.matches) return;
+          clearPeek();
+          turnLeaf(document.getElementById('spread-' + dest),forward,null);
+        }
+        btn.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse' && !e.buttons) lift()});
+        btn.addEventListener('pointerleave',()=>peek?.lower());
+        btn.addEventListener('pointercancel',clearPeek);
+        btn.addEventListener('blur',()=>peek?.lower());
+        btn.addEventListener('focus',()=>{if(btn.matches(':focus-visible')) lift()});
+        btn.addEventListener('click',()=>{
+          if (!available()) return;
+          const dest = destination();
+          if (dest) switchYear(dest);
+          else closeBook({rear:forward});
+        });
+      });
+      syncCorners();
+      function turnLeaf(next, forward, done, initial = 0) {
+        const preview = !done;
         const W = 714, H = 824, spine = 800, top = 76, sign = forward ? 1 : -1;
         const fold = new FlipCalculation(forward ? FlipDirection.FORWARD : FlipDirection.BACK,
                                          FlipCorner.BOTTOM, W, H);
@@ -5995,10 +6082,12 @@
         pageFlipSheet.replaceChildren(clip);
         const originX = forward ? sx(-W) : 50;
         paper.style.transformOrigin = originX + '% ' + sy(0) + '%';
-        stageBook.classList.add('is-turning');
+        if (!preview) stageBook.classList.add('is-turning');
         next.style.clipPath = 'inset(100%)';
         next.classList.add('is-revealed');
-        const start = performance.now(), duration = scaledMs(SCRAPBOOK_MOTION.durations.pageFlipMs);
+        const duration = Math.max(1,scaledMs(SCRAPBOOK_MOTION.durations.pageFlipMs));
+        const start = performance.now() - duration*initial;
+        let fraction = initial, returning = null;
         let frame;
         function finish() {
           cancelAnimationFrame(frame);
@@ -6009,12 +6098,18 @@
           next.classList.remove('is-revealed');
           next.style.removeProperty('clip-path');
           stageBook.classList.remove('is-turning');
-          activeFold = null;
-          done();
+          if (preview) peek = null;
+          else { activeFold = null; done(); }
         }
         function onVisibility() { if (document.hidden) finish(); }
         function step(now) {
-          const t = Math.min(1, Math.max(0, (now - start) / duration));
+          if (preview && returning) {
+            fraction = Math.max(0, returning.value - (now-returning.at)/950);
+            if (!fraction) return finish();
+          } else {
+            fraction = Math.min(preview ? .147 : 1, Math.max(0, (now-start)/(preview ? 1350 : duration)));
+          }
+          const t = fraction;
           if (t >= 1) return finish();
           const u = t*t*(3-2*t);
           const lift = Math.sin(u*Math.PI);
@@ -6046,9 +6141,16 @@
               pageFlipSheet.classList.add('folding');
             }
           }
-          frame = requestAnimationFrame(step);
+          if (!preview || returning || fraction < .147) frame = requestAnimationFrame(step);
         }
-        activeFold = {finish};
+        if (preview) {
+          peek = {finish, next, get fraction(){return fraction}, lower(){
+            if (returning) return;
+            returning = {value:fraction,at:performance.now()};
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(step);
+          }};
+        } else activeFold = {finish};
         document.addEventListener('visibilitychange',onVisibility);
         frame = requestAnimationFrame(step);
       }
@@ -6058,6 +6160,8 @@
         const options = opts || {};
         const next = spreads.find(el => el.id === 'spread-' + targetYear);
         if (!next) return Promise.resolve(activeYear);
+        const lifted = peek && peek.next === next ? peek.fraction : 0;
+        clearPeek();
         if (activeFold) activeFold.finish();
         if (targetYear === activeYear && !options.force) return Promise.resolve(activeYear);
         const fromYear = activeYear;
@@ -6077,6 +6181,7 @@
               document.body.classList.toggle('year-' + btn.dataset.year, selected);
             });
             activeYear = targetYear;
+            syncCorners();
             if (targetYear === '2023') resizeFxCanvas();
             if (targetYear === '2025') syncCanvas2025();
             if (targetYear === '2026') syncCanvas2026();
@@ -6085,7 +6190,7 @@
           }
           if (instant) return settle();
           playPageFlip();
-          turnLeaf(next, targetYear > fromYear, settle);
+          turnLeaf(next, targetYear > fromYear, settle, lifted);
         });
       }
 
@@ -7767,7 +7872,7 @@
           hardcoverBook.style.setProperty('--foil-x', (rx * 100).toFixed(1) + '%');
           hardcoverBook.style.setProperty('--foil-y', (ry * 100).toFixed(1) + '%');
           // Subtle right-corner lift when pointer approaches right edge / lower-right corner
-          if (rx > 0.66) {
+          if (rx > 0.66 && !e.target.closest(".cover-peek-tab")) {
             hardcoverBook.classList.add('is-corner-lift');
           } else {
             hardcoverBook.classList.remove('is-corner-lift');
@@ -7806,6 +7911,7 @@
       table.inert = !isBookOpen;
       document.getElementById('corner-controls').inert = !isBookOpen;
       function swingCase(opening, instant) {
+        clearPeek();
         if (caseMotion) caseMotion.finish();
         if (activeFold) activeFold.finish();
         const controls = document.getElementById('corner-controls');
