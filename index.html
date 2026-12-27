@@ -4239,7 +4239,7 @@
       const URL_PARAMS = new URLSearchParams(window.location.search || '');
       const DEMO_CONFIG = {
         enabled: URL_PARAMS.get('demo') === 'true' || URL_PARAMS.get('demo') === '1',
-        initialYear: ['1','true'].includes(URL_PARAMS.get('demo')) ? URL_PARAMS.get('year') : null,
+        initialYear: URL_PARAMS.get('archive')==='2023'?'2023': ['1','true'].includes(URL_PARAMS.get('demo')) ? URL_PARAMS.get('year') : null,
         hideHud: URL_PARAMS.get('hideHud') === 'true' || URL_PARAMS.get('hud') === 'false',
         muted: URL_PARAMS.get('mute') === 'true' || URL_PARAMS.get('muted') === 'true',
         darkroom: URL_PARAMS.get('darkroom') === 'true',
@@ -8373,462 +8373,6 @@
 }
 
 /* =========================================================
-   2023 HIDDEN ARCHIVE: VINTAGE LEATHER & WALNUT LIGHTBOX
-   ========================================================= */
-#lightbox-2023 {
-  position: fixed;
-  inset: 0;
-  z-index: 950;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(14px, 2.4vw, 34px);
-  background:
-    radial-gradient(ellipse 75% 75% at 50% 50%, rgba(56, 36, 22, 0.55) 0%, rgba(22, 14, 9, 0.94) 100%),
-    repeating-linear-gradient(92deg, rgba(64, 42, 26, 0.22) 0px, rgba(42, 26, 16, 0.22) 3px, rgba(28, 17, 10, 0.22) 7px),
-    #1e130c;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity .55s cubic-bezier(0.22, 1, 0.36, 1), visibility .55s;
-  user-select: none;
-  overflow: hidden;
-}
-#lightbox-2023.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-#lightbox-2023.is-powering-off {
-  opacity: 0;
-  transition: opacity .45s ease;
-}
-
-/* Outer vintage cognac-brown leather + dark walnut lightbox casing */
-.lb23-frame {
-  position: relative;
-  width: min(92vw, calc(88vh * 16 / 9));
-  aspect-ratio: 16 / 9;
-  border-radius: 14px;
-  padding: clamp(14px, 1.8vw, 24px);
-  background:
-    linear-gradient(145deg, #75462b 0%, #5c331d 48%, #472514 100%);
-  box-shadow:
-    0 28px 70px rgba(0, 0, 0, 0.78),
-    0 6px 18px rgba(0, 0, 0, 0.52),
-    inset 0 1.5px 1px rgba(240, 198, 154, 0.26),
-    inset 0 -2px 4px rgba(20, 10, 4, 0.65);
-  border: 1px solid rgba(112, 68, 40, 0.55);
-}
-/* Fine saddle stitching along leather frame */
-.lb23-frame::before {
-  content: '';
-  position: absolute;
-  inset: 7px;
-  border-radius: 9px;
-  border: 1.2px dashed rgba(214, 168, 120, 0.34);
-  pointer-events: none;
-}
-
-/* Aged brass corner rivets */
-.lb23-rivet {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #e7c786 0%, #9b7338 58%, #4d3515 100%);
-  box-shadow: 0 1px 2px rgba(0,0,0,0.65), inset 0 1px 1px rgba(255,244,210,0.45);
-  z-index: 12;
-  pointer-events: none;
-}
-.lb23-rivet.tl { top: 9px; left: 9px; }
-.lb23-rivet.tr { top: 9px; right: 9px; }
-.lb23-rivet.bl { bottom: 9px; left: 9px; }
-.lb23-rivet.br { bottom: 9px; right: 9px; }
-
-/* Inner dark walnut bevel + glowing warm ivory frosted glass */
-.lb23-bevel {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 6px;
-  padding: 5px;
-  background: linear-gradient(160deg, #321d11 0%, #24140b 100%);
-  box-shadow: inset 0 3px 10px rgba(0,0,0,0.75);
-}
-
-.lb23-glass {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 4px;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse 86% 84% at 48% 50%, #fbf4e2 0%, #f3e8ce 66%, #e4d4b2 100%);
-  box-shadow:
-    inset 0 0 34px rgba(122, 86, 44, 0.24),
-    inset 0 0 8px rgba(72, 46, 22, 0.22);
-  opacity: 0.14;
-  filter: brightness(0.35);
-  transition: opacity .35s ease, filter .45s ease;
-}
-#lightbox-2023.lamp-flicker .lb23-glass {
-  animation: lbLampIgnite .92s ease-out forwards;
-}
-#lightbox-2023.lamp-on .lb23-glass {
-  opacity: 1;
-  filter: brightness(1);
-}
-#lightbox-2023.is-powering-off .lb23-glass {
-  opacity: 0.08;
-  filter: brightness(0.2);
-  transition: opacity .32s ease, filter .32s ease;
-}
-@keyframes lbLampIgnite {
-  0%   { opacity: 0.12; filter: brightness(0.28); }
-  16%  { opacity: 0.86; filter: brightness(1.06); }
-  26%  { opacity: 0.24; filter: brightness(0.42); }
-  44%  { opacity: 0.94; filter: brightness(1.08); }
-  54%  { opacity: 0.45; filter: brightness(0.65); }
-  100% { opacity: 1;    filter: brightness(1); }
-}
-
-/* Soft frosted glass grain */
-.lb23-glass::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(96, 68, 36, 0.04) 1px, transparent 0);
-  background-size: 6px 6px;
-  z-index: 1;
-}
-
-/* Scene layer (both live scene and magnified loupe clone share this exact layout) */
-.lb23-scene {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  transition: filter .45s ease, opacity .45s ease;
-}
-#lightbox-2023.letter-focused .lb23-photo-layer {
-  filter: blur(2.4px) saturate(0.84);
-  opacity: 0.62;
-}
-.lb23-photo-layer {
-  position: absolute;
-  inset: 0;
-  transition: filter .45s cubic-bezier(0.22,1,0.36,1), opacity .45s ease;
-}
-
-/* 35mm Film Strips */
-.lb23-film-strip {
-  position: absolute;
-  background: #1a1512;
-  border-radius: 3px;
-  padding: 1.55% 0.9%;
-  box-shadow: 0 5px 14px rgba(38, 24, 10, 0.34), 0 1px 2px rgba(0,0,0,0.4);
-  display: flex;
-  gap: 0.85%;
-  align-items: stretch;
-  z-index: 4;
-}
-.lb23-film-strip::before,
-.lb23-film-strip::after {
-  content: '';
-  position: absolute;
-  left: 1.2%;
-  right: 1.2%;
-  height: 7.5%;
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(246, 236, 212, 0.85) 0px,
-    rgba(246, 236, 212, 0.85) 6px,
-    transparent 6px,
-    transparent 13px
-  );
-  border-radius: 1px;
-  pointer-events: none;
-}
-.lb23-film-strip::before { top: 3.5%; }
-.lb23-film-strip::after  { bottom: 3.5%; }
-
-.lb23-strip-code {
-  position: absolute;
-  top: 0.4%;
-  left: 2.2%;
-  font-family: 'Courier New', monospace;
-  font-size: clamp(7px, 0.62vw, 9.5px);
-  letter-spacing: 0.12em;
-  color: rgba(235, 186, 118, 0.78);
-  pointer-events: none;
-}
-.lb23-strip-top {
-  left: 3.2%;
-  top: 5.5%;
-  width: 33.5%;
-  height: 22.8%;
-  transform: rotate(-8.5deg);
-}
-.lb23-strip-bw {
-  left: 12.2%;
-  top: 47.5%;
-  width: 39.2%;
-  height: 23.6%;
-  transform: rotate(6.2deg);
-  z-index: 6;
-}
-.lb23-strip-vert {
-  left: 55.2%;
-  top: 29%;
-  width: 7.4%;
-  height: 39%;
-  flex-direction: column;
-  padding: 0.9% 1.1%;
-  transform: rotate(-3.5deg);
-  z-index: 3;
-  opacity: 0.92;
-}
-.lb23-strip-vert::before,
-.lb23-strip-vert::after {
-  display: none;
-}
-
-.lb23-frame-cell {
-  position: relative;
-  flex: 1;
-  overflow: hidden;
-  background: #2b231d;
-  border-radius: 1.5px;
-  cursor: pointer;
-  transition: transform .24s ease, filter .24s ease, box-shadow .24s ease;
-}
-.lb23-frame-cell img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  pointer-events: none;
-}
-.lb23-frame-cell:hover {
-  filter: brightness(1.09);
-  box-shadow: 0 0 0 1.5px rgba(233, 123, 40, 0.75);
-}
-
-/* 3-frame B&W sequence hover micro-preview */
-.lb23-strip-bw .lb23-frame-cell img {
-  filter: grayscale(0.95) contrast(1.08);
-  transition: transform .35s cubic-bezier(0.22,1,0.36,1), filter .3s ease;
-}
-.lb23-strip-bw .lb23-frame-cell:hover img,
-.lb23-strip-bw .lb23-frame-cell.seq-active img {
-  transform: scale(1.07);
-  filter: grayscale(0.45) sepia(0.18) contrast(1.1);
-}
-
-/* Hand-drawn papaya-orange grease pencil circle on 3rd B&W eye-contact frame */
-.lb23-grease-circle {
-  position: absolute;
-  inset: -7%;
-  pointer-events: none;
-  z-index: 4;
-}
-.lb23-margin-note {
-  position: absolute;
-  font-family: 'Caveat', 'Cormorant Garamond', cursive;
-  font-style: italic;
-  font-weight: 700;
-  color: #b54d22;
-  font-size: clamp(11px, 1.18vw, 17px);
-  letter-spacing: 0.04em;
-  pointer-events: none;
-  z-index: 7;
-}
-
-/* Loose matte analog prints */
-.lb23-print {
-  position: absolute;
-  background: #f9f3e3;
-  padding: 0.65%;
-  border-radius: 2px;
-  box-shadow: 0 7px 18px rgba(42, 26, 12, 0.28), 0 1px 3px rgba(0,0,0,0.22);
-  cursor: pointer;
-  transition: transform .28s cubic-bezier(0.22,1,0.36,1), box-shadow .28s ease;
-  z-index: 5;
-}
-.lb23-print:hover {
-  transform: scale(1.035) rotate(0deg) !important;
-  box-shadow: 0 12px 26px rgba(38, 22, 8, 0.38);
-  z-index: 9;
-}
-.lb23-print img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  pointer-events: none;
-}
-.lb23-print-hero {
-  left: 27.8%;
-  top: 10.2%;
-  width: 26.8%;
-  height: 32.5%;
-  transform: rotate(-3.2deg);
-  z-index: 6;
-}
-.lb23-print-lower {
-  left: 4.5%;
-  top: 66.8%;
-  width: 21.8%;
-  height: 24.5%;
-  transform: rotate(-4.5deg);
-}
-.lb23-print-square {
-  left: 2.8%;
-  top: 39.2%;
-  width: 9.6%;
-  height: 18.8%;
-  transform: rotate(-6.8deg);
-}
-.lb23-print-outtake {
-  left: 28.4%;
-  top: 74.5%;
-  width: 10.6%;
-  height: 18.5%;
-  transform: rotate(4.2deg);
-}
-
-/* Subtle scrapbook ink doodles on the glass */
-.lb23-doodle {
-  position: absolute;
-  pointer-events: none;
-  opacity: 0.72;
-  z-index: 4;
-}
-
-/* Translucent Washi Tape accent */
-.lb23-tape {
-  position: absolute;
-  width: 5.5%;
-  height: 2.2%;
-  background: rgba(236, 221, 186, 0.65);
-  box-shadow: 0 1px 2px rgba(60, 40, 20, 0.14);
-  pointer-events: none;
-  z-index: 7;
-}
-
-/* =========================================================
-   SEMI-TRANSPARENT VELLUM HANDWRITTEN CHINESE DIARY
-   ========================================================= */
-.lb23-vellum {
-  position: absolute;
-  right: 2.4%;
-  top: 3.6%;
-  width: 37.8%;
-  height: 92.2%;
-  z-index: 12;
-  padding: 3.4% 3.6% 3.2% 3.8%;
-  border-radius: 3px;
-  cursor: pointer;
-  background:
-    linear-gradient(128deg, rgba(252, 247, 234, 0.80) 0%, rgba(244, 236, 218, 0.72) 52%, rgba(248, 241, 225, 0.82) 100%);
-  backdrop-filter: blur(1.4px);
-  -webkit-backdrop-filter: blur(1.4px);
-  box-shadow:
-    -5px 8px 22px rgba(48, 32, 16, 0.22),
-    inset 0 0 28px rgba(255, 250, 236, 0.55);
-  border: 1px solid rgba(212, 198, 170, 0.55);
-  transform: rotate(2.4deg);
-  transition:
-    right .56s cubic-bezier(0.22, 1, 0.36, 1),
-    top .56s cubic-bezier(0.22, 1, 0.36, 1),
-    transform .56s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow .45s ease,
-    background .45s ease;
-  color: #362519;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-/* Subtle diagonal fold crease across tracing paper */
-.lb23-vellum::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    112deg,
-    transparent 48.6%,
-    rgba(130, 102, 68, 0.08) 49.6%,
-    rgba(255, 252, 244, 0.32) 50.4%,
-    transparent 51.6%
-  );
-}
-.lb23-vellum:hover {
-  box-shadow:
-    -8px 12px 28px rgba(44, 28, 12, 0.30),
-    inset 0 0 32px rgba(255, 250, 236, 0.65);
-}
-#lightbox-2023.letter-focused .lb23-vellum {
-  right: 30.5%;
-  top: 2.5%;
-  transform: rotate(-0.8deg) scale(1.045);
-  background:
-    linear-gradient(128deg, rgba(253, 248, 236, 0.87) 0%, rgba(247, 239, 222, 0.82) 52%, rgba(250, 244, 229, 0.88) 100%);
-  box-shadow:
-    0 22px 54px rgba(28, 16, 6, 0.42),
-    inset 0 0 34px rgba(255, 252, 242, 0.62);
-  z-index: 30;
-}
-
-.lb23-diary-date {
-  font-family: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', serif;
-  font-size: clamp(13px, 1.38vw, 20px);
-  color: #493121;
-  letter-spacing: 0.08em;
-  margin-bottom: 3.5%;
-}
-.lb23-diary-body {
-  font-family: 'Ma Shan Zheng', 'Zhi Mang Xing', 'KaiTi', 'STKaiti', serif;
-  font-size: clamp(13px, 1.32vw, 19.5px);
-  line-height: 1.72;
-  color: #352317;
-  letter-spacing: 0.04em;
-}
-.lb23-diary-body .strike {
-  text-decoration: line-through;
-  text-decoration-color: rgba(120, 74, 44, 0.72);
-  opacity: 0.68;
-  margin-right: 2px;
-}
-.lb23-diary-body .uline {
-  background-image: linear-gradient(transparent 84%, rgba(196, 94, 38, 0.65) 84%, rgba(196, 94, 38, 0.65) 95%, transparent 95%);
-  padding-bottom: 1px;
-}
-.lb23-diary-sign {
-  margin-top: 3%;
-  text-align: right;
-  font-family: 'Cormorant Garamond', 'Caveat', Georgia, serif;
-  font-style: italic;
-  font-size: clamp(13px, 1.28vw, 19px);
-  color: #4a3120;
-  line-height: 1.45;
-}
-
-/* Fountain pen resting bottom-right */
-.lb23-pen {
-  position: absolute;
-  right: 1.4%;
-  bottom: 2.5%;
-  width: 3.2%;
-  height: 32%;
-  z-index: 15;
-  pointer-events: none;
-  transform: rotate(15deg);
-  filter: drop-shadow(3px 6px 6px rgba(24, 14, 6, 0.42));
-}
-
-/* =========================================================
    DRAGGABLE VINTAGE BRASS & WALNUT MAGNIFYING GLASS (LOUPE)
    ========================================================= */
 #lb23-loupe {
@@ -8913,67 +8457,6 @@
   width: 100%;
   height: 100%;
 }
-
-/* Secret handwritten annotations revealed ONLY inside the magnifying lens! */
-.lb23-secret-note {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-  font-family: 'Ma Shan Zheng', 'Caveat', cursive;
-  color: #c94e1c;
-  text-shadow: 0 0 6px rgba(255, 246, 224, 0.92), 0 1px 2px rgba(255, 242, 210, 0.85);
-  z-index: 15;
-  white-space: nowrap;
-  transition: opacity .22s ease;
-}
-#lb23-loupe-world .lb23-secret-note {
-  opacity: 1 !important;
-}
-
-/* =========================================================
-   BOTTOM-LEFT TACTILE AGED BRASS TOGGLE POWER SWITCH
-   ========================================================= */
-#lb23-switch {
-  position: absolute;
-  left: clamp(22px, 3.6%, 54px);
-  bottom: clamp(3px, 0.55vw, 9px);
-  height: clamp(18px, 1.75vw, 24px);
-  padding: 0 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: linear-gradient(180deg, #b89251 0%, #86632a 55%, #65471a 100%);
-  border: 1px solid rgba(242, 214, 154, 0.45);
-  border-radius: 3px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.65), inset 0 1px 1px rgba(255,244,208,0.45);
-  cursor: pointer;
-  z-index: 40;
-  font-family: 'Courier New', monospace;
-  font-size: clamp(7.5px, 0.65vw, 9.5px);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #2b1a09;
-  transition: filter .2s ease, transform .15s ease;
-}
-#lb23-switch:hover {
-  filter: brightness(1.12);
-}
-.lb23-switch-knob {
-  width: 14px;
-  height: 10px;
-  border-radius: 5px;
-  background: radial-gradient(circle at 35% 30%, #f6dfaa 0%, #9c7432 70%, #4d3512 100%);
-  box-shadow: 1px 1px 3px rgba(0,0,0,0.65);
-  transform: translateX(4px);
-  transition: transform .18s ease;
-}
-#lb23-switch.is-off .lb23-switch-knob {
-  transform: translateX(-4px);
-}
-
-/* =========================================================
-   PHOTO ENLARGE & 3D FLIP-FOR-BACK-NOTE MODAL
-   ========================================================= */
 #lb23-inspect {
   position: absolute;
   inset: 0;
@@ -9053,141 +8536,64 @@
   font-size: 15px;
   color: #7c5c42;
 }
+#lightbox-2023{position:absolute;inset:0;z-index:28;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .45s,visibility .45s;user-select:none}
+#lightbox-2023.is-open:not(.is-powering-off){visibility:visible;opacity:1;pointer-events:auto}
+#lb23-glass,.lb23-scene{position:absolute;inset:0;container-type:inline-size;color:#402b1a;font:600 1.6cqw/1 Caveat,cursive}
+.lb23-scene:before,.lb23-scene:after{content:'';position:absolute;inset:5% 7.4% 5% 5%;background:linear-gradient(90deg,transparent 42%,#88532538 50.9%,#5f391c99 51.2%,#fff2cb 51.45%,transparent 55%),radial-gradient(ellipse,#fff4da,#ecdbb9 76%,#ddc396);box-shadow:inset 0 0 2cqw #73471945}
+.lb23-scene:after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='175' height='175'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.56' numOctaves='4'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.38' d='M0 0h175v175H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply;pointer-events:none}
+.lb23-scene>*{position:absolute}
+.mgreen,.mgrid,.mletter:before{clip-path:polygon(0 2%,8% 1%,11% 2%,23% 0,38% 1%,48% 0,66% 1%,80% 0,98% 1%,100% 16%,99% 35%,100% 58%,99% 65%,100% 99%,93% 98%,89% 99%,80% 98%,77% 99%,68% 98%,59% 100%,49% 99%,38% 100%,29% 99%,20% 100%,12% 99%,5% 100%,1% 98%,0 74%,1% 61%,0 38%,1% 22%)}
+.mgreen{left:11%;top:13%;width:16%;height:34%;background:#354f40;transform:rotate(-4deg)}
+.mgrid{left:29%;top:53%;width:18%;height:36%;background:linear-gradient(#69411b38 1px,transparent 1px),linear-gradient(90deg,#69411b38 1px,transparent 1px),#ddc8a1;background-size:1.35cqw 1.35cqw}
+.mfilm,.mprint{box-shadow:.22cqw .32cqw .45cqw #3e1c095c}
+.mfilm{display:flex;gap:.35cqw;background:#221c17;padding:1.52cqw .35cqw;mask:radial-gradient(ellipse .31cqw .41cqw at center,transparent 88%,black 100%) 0 0/1.28cqw 1.32cqw repeat-x,linear-gradient(black,black) 0 50%/100% calc(100% - 2.6cqw) no-repeat,radial-gradient(ellipse .31cqw .41cqw at center,transparent 88%,black 100%) 0 100%/1.28cqw 1.32cqw repeat-x}
+.mfilm small{position:absolute;bottom:0;left:4%;font: .48cqw monospace;color:#d69d64;letter-spacing:.26cqw}
+.mf1{left:9%;top:15%;width:51%;transform:rotate(-4deg)}
+.mf2{left:16%;top:67%;width:31%;transform:rotate(3deg)}
+.m23pic{flex:1;display:block;width:100%;min-width:0;cursor:zoom-in;border:none;padding:0;background:none;filter:sepia(.22) saturate(.84) contrast(.95)}
+.m23pic:hover{filter:none}
+.m23crop{display:block;overflow:hidden;position:relative;width:100%}
+.mprint{background:#faf1dc;padding:.56cqw}
+.mp1{left:13%;top:36%;width:17%;transform:rotate(-5deg);z-index:2}
+.mp2{left:29%;top:42%;width:16%;transform:rotate(5deg)}
+.mp3{left:74%;top:15%;width:13%;transform:rotate(6deg)}
+.mprint:after,.mletter:after{content:'';position:absolute;left:32%;top:-5%;width:38%;height:16%;background:linear-gradient(104deg,#ddc18bc9,#f2dfb6d9,#d7bd8dc9);box-shadow:0 1px 2px #49241238;transform:rotate(3deg)}
+.mp1:after{left:-12%;top:6%;transform:rotate(-36deg)}
+.mp3:after{display:none}
+.mnote,.mfav,.msparks{font:600 1.65cqw Caveat,cursive;transform:rotate(-5deg)}
+.mnote{left:35%;top:34%}.mfav{left:11%;top:59%}.msparks{top:15%;left:61%}
+.mf1:after,.mletter em:after{content:'';position:absolute;inset:3% 32%;border:.2cqw solid #ed8d47cf;border-radius:50%;transform:rotate(-6deg);pointer-events:none;box-shadow:1px 2px #cf612998}
+.mletter{left:56%;top:28%;width:30%;height:56%;padding:2cqw 1.9cqw;background:none;border:0;text-align:left;cursor:zoom-in;transform:rotate(-2deg);filter:drop-shadow(.3cqw .5cqw .35cqw #53301652);transition:transform .5s;font:600 2.05cqw/1.08 Caveat,cursive;color:#392414;white-space:nowrap}
+.mletter:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(112deg,#fff9ebee,#faf3e1bf 60%,#fffaf1e8)}
+.mletter:after{height:9%;width:29%;top:-4%}
+.mletter p{margin:1cqw 0}
+.mletter small{display:block;font-size:1.37cqw}
+.mletter small:last-child{text-align:right}
+.mletter em{position:relative;font-style:normal}
+.mletter em:after{inset:0 -6%;border-width:.12cqw}
+.mletter u{text-decoration:underline #cf773b;text-underline-offset:.3cqw}
+.letter-focused .mletter{transform:translate(-70%,-9%) scale(1.39);z-index:10;cursor:zoom-out;background:#f8edd5}
+#lb23-loupe{left:26%;top:68%;width:15%}
+#lb23-loupe .lb23-loupe-handle{left:37%;top:80%;width:105%;height:16%;transform:rotate(122deg)}
+#lb23-switch{position:absolute;left:10%;top:79%;width:6%;border:none;background:none;padding:0;cursor:pointer;transform:rotate(-14deg);transition:transform .35s}
+#lb23-switch:hover{transform:rotate(48deg)}
+#lb23-switch svg{width:100%}
+#lb23-flip-card{width:var(--printWidth,50%);aspect-ratio:var(--printRatio,2)}
+.lb23-flip-front{display:grid;place-items:center;padding:.65cqw}
+
 </style>
-
-<!-- 2023 Hidden Burnout Archive: Vintage Leather & Walnut Backlit Lightbox -->
-<div id="lightbox-2023" role="dialog" aria-modal="true" aria-label="2023 深夜观片灯箱私藏档案">
-  <div class="lb23-frame">
-    <span class="lb23-rivet tl"></span>
-    <span class="lb23-rivet tr"></span>
-    <span class="lb23-rivet bl"></span>
-    <span class="lb23-rivet br"></span>
-
-    <div class="lb23-bevel">
-      <div class="lb23-glass" id="lb23-glass">
-        <div class="lb23-scene" id="lb23-scene">
-          <div class="lb23-photo-layer">
-            <!-- Washi tape accents -->
-            <div class="lb23-tape" style="left:11%;top:3.5%;transform:rotate(-11deg);"></div>
-            <div class="lb23-tape" style="left:41%;top:8.2%;transform:rotate(5deg);"></div>
-
-            <!-- Top-left 35mm Color Film Strip -->
-            <div class="lb23-film-strip lb23-strip-top">
-              <span class="lb23-strip-code">2023 · 81-04 · KODAK 400</span>
-              <div class="lb23-frame-cell" data-lb-photo="suzuka" data-date="2023.09.24 · SUZUKA" data-note="第一次一起站上领奖台，喷出香槟那一秒你下意识回头看他，两个人都笑得睁不开眼。" data-sub="First Double Podium · #81 & #4">
-                <img src="media/lightbox-2023/02_strip_suzuka.webp" alt="2023 Suzuka Double Podium" draggable="false"/>
-              </div>
-              <div class="lb23-frame-cell" data-lb-photo="firstmeet" data-date="2023.02 · MTC WOKING" data-note="年初第一次并肩坐下的时候还有点微微拘谨，谁也没想到后面会一起走这么远。" data-sub="First Meeting · Season 2023">
-                <img src="media/lightbox-2023/03_strip_firstmeet.webp" alt="2023 First Meeting" draggable="false"/>
-              </div>
-              <div class="lb23-frame-cell" data-lb-photo="minigame" data-date="2023 · PADDOCK" data-note="明明是随便玩的小游戏，凑近框住脸的那一下却比任何官方合照都更让人心动。" data-sub="Warming Up · 04 / 81">
-                <img src="media/lightbox-2023/04_strip_minigame.webp" alt="2023 Mini Game" draggable="false"/>
-              </div>
-            </div>
-
-            <!-- Hero Larger Loose Vintage Color Print -->
-            <div class="lb23-print lb23-print-hero" data-lb-photo="hero" data-date="2023.10.22 · AUSTIN GP" data-note="奥斯汀猜歌词名场面。戴着牛仔帽和木瓜橙羽毛围巾，那句“It's a love story~ YES.”成了整年最甜的注脚。" data-sub="Austin · Still side by side.">
-              <img src="media/lightbox-2023/01_hero_austin.webp" alt="2023 Austin Candid" draggable="false"/>
-              <div class="lb23-secret-note" style="left:12%;bottom:8%;font-size:15px;">“It's a love story~ YES.” ☆</div>
-            </div>
-
-            <!-- Subtle Scrapbook Hand-drawn Doodles (Checkered Flag, Mini Helmet, Hollow Stars) -->
-            <svg class="lb23-doodle" style="left:17.2%;top:31.5%;width:10.5%;" viewBox="0 0 120 56" fill="none" stroke="#473324" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 48 L22 10 M22 12 C32 8 38 16 48 12 L44 30 C34 34 28 26 18 30 Z"/>
-              <path d="M27 11 L24 28 M34 12 L31 29 M41 13 L38 30 M20 20 C30 16 36 24 46 20"/>
-              <path d="M74 36 C70 22 79 11 93 13 C106 15 110 26 108 35 C106 42 97 44 82 43 Z"/>
-              <path d="M88 21 L107 23 L105 31 L86 29 Z" fill="rgba(233,123,40,0.22)"/>
-            </svg>
-            <svg class="lb23-doodle" style="left:5.8%;top:59.5%;width:2.1%;" viewBox="0 0 24 24" fill="none" stroke="#5a3e28" stroke-width="1.5">
-              <path d="M12 2 L14.5 9 L22 9.5 L16 14 L18 21.5 L12 17 L6 21.5 L8 14 L2 9.5 L9.5 9 Z"/>
-            </svg>
-            <svg class="lb23-doodle" style="left:52.2%;top:64.5%;width:2.3%;" viewBox="0 0 24 24" fill="none" stroke="#5a3e28" stroke-width="1.5">
-              <path d="M12 2 L14.5 9 L22 9.5 L16 14 L18 21.5 L12 17 L6 21.5 L8 14 L2 9.5 L9.5 9 Z"/>
-            </svg>
-
-            <!-- Vertical background film strip partially glowing underneath the translucent vellum -->
-            <div class="lb23-film-strip lb23-strip-vert" aria-hidden="true">
-              <div class="lb23-frame-cell"><img src="media/lightbox-2023/02_strip_suzuka.webp" alt="" draggable="false"/></div>
-              <div class="lb23-frame-cell"><img src="media/lightbox-2023/03_strip_firstmeet.webp" alt="" draggable="false"/></div>
-              <div class="lb23-frame-cell"><img src="media/lightbox-2023/04_strip_minigame.webp" alt="" draggable="false"/></div>
-            </div>
-
-            <!-- Small Square Vintage Candid Print (Left) -->
-            <div class="lb23-print lb23-print-square" data-lb-photo="sq" data-date="2023.10 · AUSTIN" data-note="镜头刚移开半秒，他还在低头偷笑。" data-sub="Outtake · #4">
-              <img src="media/lightbox-2023/01_hero_austin.webp" style="object-position:76% 32%;" alt="Candid Smile" draggable="false"/>
-            </div>
-
-            <!-- Center-left 3-Frame B&W Consecutive Sequence Strip -->
-            <div class="lb23-margin-note" style="left:45.2%;top:43.8%;transform:rotate(5deg);">04 ↔ 81</div>
-            <div class="lb23-film-strip lb23-strip-bw" id="lb23-bw-strip">
-              <span class="lb23-strip-code">2023 · 81-04 · 14A · 14B · 14C</span>
-              <div class="lb23-frame-cell" data-seq="0" data-lb-photo="bw1" data-date="2023 · FRAME 14A" data-note="三帧连拍第一格：各自听着问题，还没意识到下一秒要笑场。" data-sub="Sequence 1 / 3">
-                <img src="media/lightbox-2023/05_bw_seq1.webp" alt="Sequence 1" draggable="false"/>
-              </div>
-              <div class="lb23-frame-cell" data-seq="1" data-lb-photo="bw2" data-date="2023 · FRAME 14B" data-note="三帧连拍第二格：转过头确认对方的反应。" data-sub="Sequence 2 / 3">
-                <img src="media/lightbox-2023/06_bw_seq2.webp" alt="Sequence 2" draggable="false"/>
-              </div>
-              <div class="lb23-frame-cell" data-seq="2" data-lb-photo="bw3" data-date="2023 · FRAME 14C ★" data-note="三帧连拍第三格：视线撞上的那一秒，两个人都没忍住先笑了。" data-sub="Hold on this frame · 04 ↔ 81">
-                <img src="media/lightbox-2023/07_bw_seq3.webp" alt="Sequence 3 Eye Contact" draggable="false"/>
-                <svg class="lb23-grease-circle" viewBox="0 0 120 96" fill="none">
-                  <ellipse cx="60" cy="48" rx="51" ry="39" stroke="#C85224" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="280 8" transform="rotate(-4 60 48)"/>
-                </svg>
-                <div class="lb23-secret-note" style="left:10%;bottom:10%;font-size:13px;">这一秒他先笑的 ☆<br><span style="font-family:'Courier New',monospace;font-size:9px;letter-spacing:.08em;">23:14 · 81↔4</span></div>
-              </div>
-            </div>
-
-            <!-- Lower-Left Loose Vintage Print -->
-            <div class="lb23-print lb23-print-lower" data-lb-photo="lie" data-date="2023 · LIE DETECTOR TEST" data-note="测谎仪桌面下的小动作和互相拷问，好像不用多说什么，就已经懂了彼此的节奏。" data-sub="2023 · Lie Detector Test">
-              <img src="media/lightbox-2023/08_lower_liedetector.webp" alt="2023 Lie Detector Test" draggable="false"/>
-            </div>
-
-            <!-- Lower-Center Rear-View Outtake -->
-            <div class="lb23-print lb23-print-outtake" data-lb-photo="rear" data-date="2023 · OUTTAKE 01" data-note="留给深夜的一张背影底片：无论走过多少个弯道，依然并肩站在风里。" data-sub="MEL — BRS · 81 & 4">
-              <img src="media/lightbox-2023/09_outtake_rear.webp" alt="2023 Rear Outtake" draggable="false"/>
-              <div class="lb23-secret-note" style="left:8%;bottom:8%;font-size:12px;">Still side by side.</div>
-            </div>
-          </div>
-
-          <!-- Right Side: Semi-Transparent Vellum Handwritten Chinese Diary -->
-          <div class="lb23-vellum" id="lb23-vellum" title="点击硫酸纸手写信居中细读">
-            <div>
-              <div class="lb23-diary-date">2023 · 秋末深夜</div>
-              <div class="lb23-diary-body">
-                翻出这一年没贴进手账的<span class="strike">照片</span>底片，才发现最让人心软的瞬间，往往不在镜头正中央。<br>
-                从年初并肩坐下时的微微拘谨，到铃鹿领奖台喷出香槟那一刻，你下意识回头看他的眼神——好像不用多说什么，就已经懂了彼此的节奏。<br>
-                那些围场走廊里藏不住的笑意、采访话筒旁的小声打趣，都被胶片悄悄留了下来。<br>
-                希望往后很多个赛季，你们依然像今年一样，<span class="uline">并肩站在风里。</span>
-              </div>
-            </div>
-            <div class="lb23-diary-sign">
-              Still side by side.<br>— 81 · 4 ☆
-            </div>
-          </div>
-
-          <!-- Vintage Fountain Pen Silhouette on Right Rim -->
-          <svg class="lb23-pen" viewBox="0 0 36 260" aria-hidden="true">
-            <defs>
-              <linearGradient id="penWood" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#2a170c"/>
-                <stop offset="45%" stop-color="#603a22"/>
-                <stop offset="100%" stop-color="#1e1008"/>
-              </linearGradient>
-              <linearGradient id="penGold" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#7c5924"/>
-                <stop offset="50%" stop-color="#ebd092"/>
-                <stop offset="100%" stop-color="#69481a"/>
-              </linearGradient>
-            </defs>
-            <rect x="8" y="10" width="20" height="190" rx="9" fill="url(#penWood)"/>
-            <rect x="7" y="88" width="22" height="10" rx="2" fill="url(#penGold)"/>
-            <path d="M10 200 L26 200 L22 230 L14 230 Z" fill="url(#penWood)"/>
-            <path d="M14 230 L22 230 L18 254 Z" fill="url(#penGold)"/>
-            <line x1="18" y1="234" x2="18" y2="253" stroke="#2d1c0c" stroke-width="1"/>
-          </svg>
-        </div>
-
-        <!-- Draggable Vintage Brass & Walnut Magnifying Glass (Loupe) -->
-        <div id="lb23-loupe" title="拖动黄铜放大镜查看胶片细节与隐藏批注">
+<div id="lightbox-2023" role="dialog" aria-label="2023 · 私藏胶片">
+<div id="lb23-glass"><div class="lb23-scene" id="lb23-scene">
+<div class="mgreen"></div><div class="mgrid"></div>
+<div class="mfilm mf1"><button class="m23pic" data-lb-photo data-date="2023" data-note="Hello, teammate!" data-sub="04  /  81" aria-label="Hello, teammate!"><span class="m23crop" style="aspect-ratio:2.0748430634023856"><img draggable="false" data-file="media/memory23-1.webp" alt="Hello, teammate!" style="position:absolute;width:129.87012987012986%;height:auto;max-width:none;left:-14.285714285714286%;top:0%"></span></button><button class="m23pic" data-lb-photo data-date="2023" data-note="Look at him!" data-sub="04  /  81" aria-label="Look at him!"><span class="m23crop" style="aspect-ratio:2.07909604519774"><img draggable="false" data-file="media/memory23-4.webp" alt="Look at him!" style="position:absolute;width:144.92753623188406%;height:auto;max-width:none;left:-18.840579710144926%;top:0%"></span></button><button class="m23pic" data-lb-photo data-date="2023" data-note="That laugh ♡" data-sub="04  /  81" aria-label="That laugh ♡"><span class="m23crop" style="aspect-ratio:2.07909604519774"><img draggable="false" data-file="media/memory23-5.webp" alt="That laugh ♡" style="position:absolute;width:144.92753623188406%;height:auto;max-width:none;left:-28.985507246376812%;top:0%"></span></button><small> 04　　　 　14A　　　　　15A　　　　　16A　　　 81</small></div>
+<div class="mfilm mf2"><button class="m23pic" data-lb-photo data-date="2023" data-note="Gloves on." data-sub="04  /  81" aria-label="Gloves on."><span class="m23crop" style="aspect-ratio:2.4120603015075375"><img draggable="false" data-file="media/memory23-3.webp" alt="Gloves on." style="position:absolute;width:123.45679012345678%;height:auto;max-width:none;left:-11.11111111111111%;top:0%"></span></button><button class="m23pic" data-lb-photo data-date="2023" data-note="That fist bump ♡" data-sub="04  /  81" aria-label="That fist bump ♡"><span class="m23crop" style="aspect-ratio:2.440677966101695"><img draggable="false" data-file="media/memory23-2.webp" alt="That fist bump ♡" style="position:absolute;width:123.45679012345678%;height:auto;max-width:none;left:-9.876543209876543%;top:0%"></span></button><small> 17A　　　　　　18A　　　　　23</small></div>
+<div class="mprint mp1"><button class="m23pic" data-lb-photo data-date="14 FEB 2023" data-note="Welcome to the team" data-sub="04  /  81" aria-label="Welcome to the team"><span class="m23crop" style="aspect-ratio:1.1528925619834711"><img draggable="false" data-file="media/memory23-6.webp" alt="Welcome to the team" style="position:absolute;width:107.52688172043011%;height:auto;max-width:none;left:0%;top:-45.45454545454545%"></span></button></div>
+<div class="mprint mp2"><button class="m23pic" data-lb-photo data-date="24 SEP 2023 · SUZUKA" data-note="Double podium!" data-sub="04  /  81" aria-label="Double podium!"><span class="m23crop" style="aspect-ratio:1.0739002465993157"><img draggable="false" data-file="media/memory23-7.webp" alt="Double podium!" style="position:absolute;width:100%;height:auto;max-width:none;left:0%;top:-28.846153846153847%"></span></button></div>
+<div class="mprint mp3"><button class="m23pic" data-lb-photo data-date="2023" data-note="04 & 81" data-sub="04  /  81" aria-label="04 & 81"><span class="m23crop" style="aspect-ratio:1.6167608286252353"><img draggable="false" data-file="media/memory23-1.webp" alt="04 & 81" style="position:absolute;width:166.66666666666666%;height:auto;max-width:none;left:-36.666666666666664%;top:0%"></span></button></div>
+<i class="mnote">⤴ &nbsp;look at him!</i><i class="mfav">my favourite ♡</i><i class="msparks">✧ ˖</i>
+<button class="mletter" id="lb23-vellum" title="点击细读"><small>2023.10</small><p>We were both young<br>　 when <em>I first saw you,</em></p><p>I close my eyes<br>and the flashback starts...</p><p>　Romeo, take me somewhere<br>　　 we can be alone.</p><p>It's a love story, baby,　♡<br>　 <u>just say “Yes”.</u></p><small>— Love Story, Taylor Swift</small></button>
+</div>
+        <div id="lb23-loupe" title="拖动黄铜放大镜查看胶片细节">
           <div class="lb23-loupe-handle"></div>
           <div class="lb23-loupe-ring">
             <div class="lb23-loupe-lens" id="lb23-loupe-lens">
@@ -9200,7 +8606,7 @@
         <div id="lb23-inspect" aria-hidden="true">
           <div class="lb23-flip-card" id="lb23-flip-card" title="点击照片翻面查看背面铅笔批注">
             <div class="lb23-flip-face lb23-flip-front">
-              <img id="lb23-inspect-img" src="" alt=""/>
+              
             </div>
             <div class="lb23-flip-face lb23-flip-back">
               <div class="lb23-back-meta" id="lb23-back-meta"></div>
@@ -9210,17 +8616,8 @@
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- Bottom-Left Aged Brass Toggle Power Switch (Return to Scrapbook) -->
-    <button type="button" id="lb23-switch" aria-label="拨动黄铜开关关闭灯箱，返回手账" title="拨动开关关闭灯箱 · 返回手账">
-      <span>OFF</span>
-      <span class="lb23-switch-knob"></span>
-      <span>ON</span>
-    </button>
-  </div>
+<button id="lb23-switch" title="返回手账" aria-label="返回 2023 手账"><svg viewBox="-64 -64 128 128"><use href="#disc"/></svg></button>
 </div>
-
 <script id="landoscar-bgm-lightbox-script">
 (()=>{
   const $ = id => document.getElementById(id);
@@ -9608,7 +9005,7 @@
     };
     w.onpointercancel = () => { drag = null; wake(); };
     w.onkeydown = e => {
-      if (e.key === 'Escape' && lbOpen) closeLightbox2023();
+
       if (e.key.toLowerCase() === 'b') startBurnout();
     };
   }
@@ -9628,7 +9025,7 @@
   const lbFlipCard = $('lb23-flip-card');
 
   const LOUPE_ZOOM = 1.82;
-  let loupePct = { x: 42.5, y: 67.5 };
+let loupePct={x:26,y:68};
   let loupeCloneBuilt = false;
 
   function buildLoupeClone() {
@@ -9636,7 +9033,7 @@
     lbWorld.innerHTML = '';
     const clone = lbScene.cloneNode(true);
     clone.removeAttribute('id');
-    clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+clone.inert=true;lbWorld.appendChild(clone);
     lbWorld.appendChild(clone);
     loupeCloneBuilt = true;
     syncLoupeLens();
@@ -9660,7 +9057,7 @@
 
   function openLightbox2023() {
     if (!lb || lbOpen) return;
-    lbOpen = true;
+lbOpen=true;lbScene.querySelectorAll('img[data-file]').forEach(img=>{if(!img.hasAttribute('src'))img.src=img.dataset.file});
     lb.classList.remove('is-powering-off', 'lamp-on', 'letter-focused');
     if (lbSwitch) lbSwitch.classList.remove('is-off');
     lb.classList.add('is-open');
@@ -9765,7 +9162,7 @@
         e.stopPropagation();
         const img = el.querySelector('img');
         if (!img) return;
-        $('lb23-inspect-img').src = img.src;
+const crop=img.parentElement.cloneNode(true),ar=Number(crop.style.aspectRatio.split('/')[0]);lbFlipCard.querySelector('.lb23-flip-front').replaceChildren(crop);lbFlipCard.style.setProperty('--printWidth',ar>1.5?'65%':'35%');lbFlipCard.style.setProperty('--printRatio',ar);
         $('lb23-back-meta').textContent = el.dataset.date || '2023 · ARCHIVE';
         $('lb23-back-note').textContent = el.dataset.note || '';
         $('lb23-back-sub').textContent = el.dataset.sub || '';
@@ -9807,7 +9204,11 @@
     }
   });
   window.openLightbox2023 = openLightbox2023;
-  wake();
+$('book-stage').appendChild(lb);
+lb.addEventListener('click',e=>e.stopPropagation());
+if(new URLSearchParams(location.search).get('archive')==='2023'){
+if(document.documentElement.dataset.assetsReady)openLightbox2023();else window.addEventListener('scrapbook:assets-ready',openLightbox2023,{once:true})}
+wake();
 })();
 </script>
 
@@ -9815,7 +9216,7 @@
 (()=>{
 document.getElementById("paper-boot")?.remove();
 const params=new URLSearchParams(location.search);
-if (['1','true'].includes(params.get('demo'))) return;
+if (params.get('archive')==='2023'||['1','true'].includes(params.get('demo'))) return;
 const host=document.createElement('div');
 host.style.cssText='position:fixed;inset:0;z-index:2147483647;isolation:isolate';
 const root=host.attachShadow({mode:'open'});
