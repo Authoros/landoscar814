@@ -1805,7 +1805,7 @@
       transition: opacity 0.34s cubic-bezier(0.2, 0.9, 0.3, 1),
                   transform 0.42s cubic-bezier(0.22, 1.15, 0.36, 1),
                   filter 0.25s ease;
-      transition-delay: calc(var(--i, 0) * 65ms);
+      transition-delay:0s;pointer-events:none;
       z-index: 1;
     }
     /* Subtle translucent archival washi tape pinning each photo clipping */
@@ -1824,11 +1824,16 @@
       z-index: 4;
       pointer-events: none;
     }
-    #podium-parade-2025.is-open .p25-card {
+    #podium-parade-2025 .p25-card:not(.printed){transition:none}
+    #podium-parade-2025.is-open .p25-card.printed {
+      pointer-events:auto;
       opacity: 1;
       transform: translateY(0) scale(1) rotate(var(--rot, 0deg));
     }
-    #podium-parade-2025.is-open .p25-card:hover {
+    #podium-parade-2025.is-open .p25-card.printed.is-finale{animation:goldPrint .95s ease-out}
+    @keyframes goldPrint{0%{filter:brightness(1.3) drop-shadow(0 0 15px #ffd38e)}100%{filter:none}}
+    @media(prefers-reduced-motion:reduce){#podium-parade-2025 .p25-card{transition:none!important;animation:none!important}}
+    #podium-parade-2025.is-open .p25-card.printed:hover {
       transform: translateY(-6px) scale(1.15) rotate(0deg);
       z-index: 14;
       transition-delay: 0ms;
@@ -6966,7 +6971,49 @@
       const podiumParade2025El = document.getElementById('podium-parade-2025');
       const podiumParadeClose2025Btn = document.getElementById('podium-parade-close-2025');
 
+      let podiumFrame=0;
+      const prints=Array.from(podiumParade2025El.querySelectorAll('.p25-card'));
+      function clearPrints(){
+        cancelAnimationFrame(podiumFrame);
+        for(const card of prints)card.classList.remove('printed');
+      }
+      function syncPrints(){
+        clearPrints();
+        if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+          prints.forEach(el=>el.classList.add('printed'));return;
+        }
+        const music=window.YearBgm?.getAudio('2025'),meter=window.YearBgm?.meter25?.();
+        const bins=meter&&new Uint8Array(meter.frequencyBinCount);
+        let prev=new Float32Array(100),avg=0,level=0,i=0,last=-1,clock=0,wall=performance.now(),stall=wall,started=wall,was=-1;
+        function frame(now){
+          if(!podiumParade2025El.classList.contains('is-open'))return;
+          const dt=Math.min(.1,(now-wall)/1000);wall=now;
+          const at=music?.currentTime||0;
+          const moving=music&&!music.paused&&!music.seeking&&music.readyState>=2&&at>was&&was>=0;
+          if(moving){clock+=Math.min(.12,at-was);stall=now}
+          else if(now-stall>1450)clock+=dt;
+          was=at;
+          let hit=false;
+          if(meter&&moving){
+            meter.getByteFrequencyData(bins);
+            let flux=0,bass=0;
+            for(let j=1;j<100;j++){
+              flux+=Math.max(0,bins[j]-prev[j])*(j<9?3:1);prev[j]=bins[j];
+              if(j<7)bass+=bins[j]/6;
+            }
+            hit=(flux>Math.max(165,avg*1.43)&&bass>28)||(bass>level+13&&bass>55);
+            const smooth=1-Math.exp(-dt*5);avg+=(flux-avg)*smooth;level+=(bass-level)*smooth;
+          }
+          const gap=clock-last,final=i===prints.length-1;
+          if((i===0&&(clock>.08||now-started>1450))||(i>0&&gap>(final ? .55 : .345)&&(hit||gap>(final?1.02:.78)||(!moving&&gap>.56)))){
+            prints[i++].classList.add('printed');last=clock;
+          }
+          if(i<prints.length)podiumFrame=requestAnimationFrame(frame);
+        }
+        podiumFrame=requestAnimationFrame(frame);
+      }
       function closePodiumParade2025() {
+        clearPrints();
         if (podiumParade2025El) {
           const wasOpen = podiumParade2025El.classList.contains('is-open');
           podiumParade2025El.classList.remove('is-open');
@@ -7283,6 +7330,7 @@
         podiumParade2025El.setAttribute('aria-hidden', 'false');
         playPodiumStamp2025();
         if (window.YearBgm) window.YearBgm.play('2025', document.getElementById('easter-laurel-2025'));
+        syncPrints();
       }
 
       if (podiumParadeClose2025Btn) {
@@ -9281,6 +9329,10 @@
       if (!ctx) return;
       const node = ctx.createMediaElementSource(audio);
       node.connect(bgmState.filterNode);
+      if(year==='2025'){
+        const meter=ctx.createAnalyser();meter.fftSize=2048;meter.smoothingTimeConstant=.22;
+        node.connect(meter);bgmState.meter25=meter;
+      }
       bgmState.sourcesConnected[year] = true;
     } catch (e) {
       // Fallback: plain HTMLAudio playback works natively
@@ -9391,6 +9443,7 @@
   }
 
   window.YearBgm = {
+    meter25:()=>bgmState.meter25,
     play: playYear,
     stop: stopYear,
     toggle: toggleYear,
