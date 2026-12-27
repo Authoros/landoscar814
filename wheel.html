@@ -3423,7 +3423,6 @@
 #proof small{font:calc(var(--spread-width)*.012) 'Courier New',monospace;letter-spacing:.15em;color:#65472d}
 #mist{position:absolute;inset:0;width:100%;height:100%;z-index:31;pointer-events:none}
 </style>
-<button id="proof" aria-label="收起隐藏画面"><img src="media/rear-674e21ac4e.webp" alt="双人背影"><small>81 &amp; 4 &nbsp; / &nbsp; OUTTAKE 01</small></button>
 <canvas id="mist" width="960" height="540" hidden></canvas>
 <button id="tyre" aria-label="单击播放或暂停，转动调进度，快速拨动显影" aria-pressed="false">
 <svg viewBox="-64 -64 128 128" aria-hidden="true">
@@ -3444,7 +3443,14 @@
 <g transform="rotate(36)"><use href="#hub23" fill="#c3b398" stroke-width="1.45"/><use href="#hub23" fill="none" transform="translate(.4 -2) scale(.88)" stroke-width=".65" stroke-dasharray="36 4"/></g><g transform="rotate(108)"><use href="#hub23" fill="#c3b398" stroke-width="1.45"/><use href="#hub23" fill="none" transform="translate(.4 -2) scale(.88)" stroke-width=".65" stroke-dasharray="36 4"/></g><g transform="rotate(180)"><use href="#hub23" fill="#c3b398" stroke-width="1.45"/><use href="#hub23" fill="none" transform="translate(.4 -2) scale(.88)" stroke-width=".65" stroke-dasharray="36 4"/></g><g transform="rotate(252)"><use href="#hub23" fill="#c3b398" stroke-width="1.45"/><use href="#hub23" fill="none" transform="translate(.4 -2) scale(.88)" stroke-width=".65" stroke-dasharray="36 4"/></g><g transform="rotate(324)"><use href="#hub23" fill="#c3b398" stroke-width="1.45"/><use href="#hub23" fill="none" transform="translate(.4 -2) scale(.88)" stroke-width=".65" stroke-dasharray="36 4"/></g>
 <g clip-path="url(#edge23)" opacity=".39" style="mix-blend-mode:overlay"><rect x="-62" y="-62" width="124" height="124" stroke="none" filter="url(#tooth)"/></g></g>
 <circle r="11.6" fill="#efdfbf" stroke="#49362b" stroke-width="1.2" stroke-dasharray="25 2 42 4"/>
-<text x="0" y="3.5" text-anchor="middle" font-family="Caveat,Georgia,serif" font-size="11.6" font-weight="bold" fill="#412c20">81·4</text><circle id="clock23" r="62" transform="rotate(-90)" pathLength="1" stroke="#ee8b31" stroke-width="2" stroke-dasharray="0 1" fill="none"/></svg></button>
+<text x="0" y="3.5" text-anchor="middle" font-family="Caveat,Georgia,serif" font-size="11.6" font-weight="bold" fill="#412c20">81·4</text><circle id="clock23" r="62" transform="rotate(-90)" pathLength="1" stroke="#ee8b31" stroke-width="2" stroke-dasharray="0 1" fill="none"/><g id="tyre-star-group" transform="translate(49,-46)">
+  <path id="tyre-star" d="M0,-10.5 L2.6,-3.2 L10.2,-2.8 L4.1,1.9 L6.1,9.5 L0,5.1 L-6.1,9.5 L-4.1,1.9 L-10.2,-2.8 L-2.6,-3.2 Z" fill="none" stroke="#43332c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="tyre-speedlines" opacity="0" stroke="#E97B28" stroke-width="2.1" stroke-linecap="round">
+    <line x1="-11" y1="-5" x2="7" y2="-11"/>
+    <line x1="-8" y1="2" x2="12" y2="-4"/>
+    <line x1="-10" y1="9" x2="5" y2="5"/>
+  </g>
+</g></svg></button>
         <canvas id="fx-canvas"></canvas>
 
         <!-- 5 Borderless Cutout Hotspots -->
@@ -6353,7 +6359,10 @@
       });
       document.getElementById('back-to-2023-from-2024').addEventListener('click', function () { switchYear('2023'); });
       const wax2024 = document.getElementById('easter-wax-2024');
-      if (wax2024) wax2024.addEventListener('click', function () { setDarkroom(!darkroomOn); });
+      if (wax2024) {
+        wax2024.title = '点击 2024 印章 · 播放 / 暂停《BIRDS OF A FEATHER》';
+        wax2024.addEventListener('click', function () { if (window.YearBgm) window.YearBgm.toggle('2024', wax2024); });
+      }
 
       // 2024 Spread Easter Eggs: Yas Marina Fireworks, Real 2024 WCC Team Radios (#4 & #81), MCL38, Ticket
       const wccToast2024 = document.getElementById('wcc-toast-2024');
@@ -6958,8 +6967,10 @@
 
       function closePodiumParade2025() {
         if (podiumParade2025El) {
+          const wasOpen = podiumParade2025El.classList.contains('is-open');
           podiumParade2025El.classList.remove('is-open');
           podiumParade2025El.setAttribute('aria-hidden', 'true');
+          if (wasOpen && window.YearBgm) window.YearBgm.stop('2025');
         }
       }
 
@@ -7270,6 +7281,7 @@
         podiumParade2025El.classList.add('is-open');
         podiumParade2025El.setAttribute('aria-hidden', 'false');
         playPodiumStamp2025();
+        if (window.YearBgm) window.YearBgm.play('2025', document.getElementById('easter-laurel-2025'));
       }
 
       if (podiumParadeClose2025Btn) {
@@ -7457,7 +7469,8 @@
       }
       const wax2025Btn = document.getElementById('easter-wax-2025');
       if (wax2025Btn) {
-        wax2025Btn.addEventListener('click', function () { setDarkroom(!darkroomOn); });
+        wax2025Btn.title = '点击 2025 印章 · 播放 / 暂停《Cinnamon Girl》';
+        wax2025Btn.addEventListener('click', function () { if (window.YearBgm) window.YearBgm.toggle('2025', wax2025Btn); });
       }
 
       /* =========================================================
@@ -7622,7 +7635,8 @@
       }
       const wax2026Btn = document.getElementById('easter-wax-2026');
       if (wax2026Btn) {
-        wax2026Btn.addEventListener('click', function () { setDarkroom(!darkroomOn); });
+        wax2026Btn.title = '点击 2026 印章 · 播放 / 暂停《Somewhere Only We Know》';
+        wax2026Btn.addEventListener('click', function () { if (window.YearBgm) window.YearBgm.toggle('2026', wax2026Btn); });
       }
 
       document.querySelectorAll('.archive-btn').forEach(function (btn) {
@@ -7638,7 +7652,7 @@
         audioBtn.classList.toggle('active', audioEnabled);
         audioBtn.textContent = audioEnabled ? '🔊 音效开' : '🔇 已静音';
         updateVinylCrackle(audioEnabled && darkroomOn);
-        if (!audioEnabled) { stopAllEasterEggs(); }
+        if (!audioEnabled) { stopAllEasterEggs(); if (window.YearBgm) window.YearBgm.stopAll(); }
       });
 
       const guideBtn = document.getElementById('btn-guide');
@@ -8272,66 +8286,1476 @@
       })();
     })();
   </script>
-<script>
+
+<style id="landoscar-bgm-lightbox-style">
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap');
+
+/* Subtle playing aura on 2024/2025/2026 seals & badges */
+.bgm-playing {
+  filter: drop-shadow(0 0 14px rgba(233, 123, 40, 0.78)) !important;
+}
+
+/* #tyre 4-state hand-drawn star feedback */
+#tyre svg { overflow: visible; }
+#tyre-star { transition: fill .28s ease, stroke .28s ease, transform .28s ease, opacity .25s ease; transform-origin: 0 0; }
+#tyre-speedlines { transition: opacity .22s ease; }
+#tyre:hover #tyre-star, #tyre:focus-visible #tyre-star {
+  fill: #E97B28;
+  stroke: #9A4412;
+  transform: scale(1.12);
+}
+#tyre.is-playing #tyre-star {
+  fill: #E97B28;
+  stroke: #8A3A0E;
+  animation: tyreStarTwinkle 1.65s ease-in-out infinite;
+}
+#tyre.is-burnout #tyre-star { opacity: 0; }
+#tyre.is-burnout #tyre-speedlines {
+  opacity: 1;
+  animation: tyreSpeedJitter .14s steps(2) infinite;
+}
+@keyframes tyreStarTwinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: .95; }
+  50% { transform: scale(1.22) rotate(10deg); opacity: .68; }
+}
+@keyframes tyreSpeedJitter {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(2px, -1.5px); }
+}
+
+/* =========================================================
+   2023 HIDDEN ARCHIVE: VINTAGE LEATHER & WALNUT LIGHTBOX
+   ========================================================= */
+#lightbox-2023 {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 2.4vw, 34px);
+  background:
+    radial-gradient(ellipse 75% 75% at 50% 50%, rgba(56, 36, 22, 0.55) 0%, rgba(22, 14, 9, 0.94) 100%),
+    repeating-linear-gradient(92deg, rgba(64, 42, 26, 0.22) 0px, rgba(42, 26, 16, 0.22) 3px, rgba(28, 17, 10, 0.22) 7px),
+    #1e130c;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .55s cubic-bezier(0.22, 1, 0.36, 1), visibility .55s;
+  user-select: none;
+  overflow: hidden;
+}
+#lightbox-2023.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+#lightbox-2023.is-powering-off {
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+
+/* Outer vintage cognac-brown leather + dark walnut lightbox casing */
+.lb23-frame {
+  position: relative;
+  width: min(92vw, calc(88vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  padding: clamp(14px, 1.8vw, 24px);
+  background:
+    linear-gradient(145deg, #75462b 0%, #5c331d 48%, #472514 100%);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.78),
+    0 6px 18px rgba(0, 0, 0, 0.52),
+    inset 0 1.5px 1px rgba(240, 198, 154, 0.26),
+    inset 0 -2px 4px rgba(20, 10, 4, 0.65);
+  border: 1px solid rgba(112, 68, 40, 0.55);
+}
+/* Fine saddle stitching along leather frame */
+.lb23-frame::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 9px;
+  border: 1.2px dashed rgba(214, 168, 120, 0.34);
+  pointer-events: none;
+}
+
+/* Aged brass corner rivets */
+.lb23-rivet {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e7c786 0%, #9b7338 58%, #4d3515 100%);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.65), inset 0 1px 1px rgba(255,244,210,0.45);
+  z-index: 12;
+  pointer-events: none;
+}
+.lb23-rivet.tl { top: 9px; left: 9px; }
+.lb23-rivet.tr { top: 9px; right: 9px; }
+.lb23-rivet.bl { bottom: 9px; left: 9px; }
+.lb23-rivet.br { bottom: 9px; right: 9px; }
+
+/* Inner dark walnut bevel + glowing warm ivory frosted glass */
+.lb23-bevel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  padding: 5px;
+  background: linear-gradient(160deg, #321d11 0%, #24140b 100%);
+  box-shadow: inset 0 3px 10px rgba(0,0,0,0.75);
+}
+
+.lb23-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 86% 84% at 48% 50%, #fbf4e2 0%, #f3e8ce 66%, #e4d4b2 100%);
+  box-shadow:
+    inset 0 0 34px rgba(122, 86, 44, 0.24),
+    inset 0 0 8px rgba(72, 46, 22, 0.22);
+  opacity: 0.14;
+  filter: brightness(0.35);
+  transition: opacity .35s ease, filter .45s ease;
+}
+#lightbox-2023.lamp-flicker .lb23-glass {
+  animation: lbLampIgnite .92s ease-out forwards;
+}
+#lightbox-2023.lamp-on .lb23-glass {
+  opacity: 1;
+  filter: brightness(1);
+}
+#lightbox-2023.is-powering-off .lb23-glass {
+  opacity: 0.08;
+  filter: brightness(0.2);
+  transition: opacity .32s ease, filter .32s ease;
+}
+@keyframes lbLampIgnite {
+  0%   { opacity: 0.12; filter: brightness(0.28); }
+  16%  { opacity: 0.86; filter: brightness(1.06); }
+  26%  { opacity: 0.24; filter: brightness(0.42); }
+  44%  { opacity: 0.94; filter: brightness(1.08); }
+  54%  { opacity: 0.45; filter: brightness(0.65); }
+  100% { opacity: 1;    filter: brightness(1); }
+}
+
+/* Soft frosted glass grain */
+.lb23-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(96, 68, 36, 0.04) 1px, transparent 0);
+  background-size: 6px 6px;
+  z-index: 1;
+}
+
+/* Scene layer (both live scene and magnified loupe clone share this exact layout) */
+.lb23-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transition: filter .45s ease, opacity .45s ease;
+}
+#lightbox-2023.letter-focused .lb23-photo-layer {
+  filter: blur(2.4px) saturate(0.84);
+  opacity: 0.62;
+}
+.lb23-photo-layer {
+  position: absolute;
+  inset: 0;
+  transition: filter .45s cubic-bezier(0.22,1,0.36,1), opacity .45s ease;
+}
+
+/* 35mm Film Strips */
+.lb23-film-strip {
+  position: absolute;
+  background: #1a1512;
+  border-radius: 3px;
+  padding: 1.55% 0.9%;
+  box-shadow: 0 5px 14px rgba(38, 24, 10, 0.34), 0 1px 2px rgba(0,0,0,0.4);
+  display: flex;
+  gap: 0.85%;
+  align-items: stretch;
+  z-index: 4;
+}
+.lb23-film-strip::before,
+.lb23-film-strip::after {
+  content: '';
+  position: absolute;
+  left: 1.2%;
+  right: 1.2%;
+  height: 7.5%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(246, 236, 212, 0.85) 0px,
+    rgba(246, 236, 212, 0.85) 6px,
+    transparent 6px,
+    transparent 13px
+  );
+  border-radius: 1px;
+  pointer-events: none;
+}
+.lb23-film-strip::before { top: 3.5%; }
+.lb23-film-strip::after  { bottom: 3.5%; }
+
+.lb23-strip-code {
+  position: absolute;
+  top: 0.4%;
+  left: 2.2%;
+  font-family: 'Courier New', monospace;
+  font-size: clamp(7px, 0.62vw, 9.5px);
+  letter-spacing: 0.12em;
+  color: rgba(235, 186, 118, 0.78);
+  pointer-events: none;
+}
+.lb23-strip-top {
+  left: 3.2%;
+  top: 5.5%;
+  width: 33.5%;
+  height: 22.8%;
+  transform: rotate(-8.5deg);
+}
+.lb23-strip-bw {
+  left: 12.2%;
+  top: 47.5%;
+  width: 39.2%;
+  height: 23.6%;
+  transform: rotate(6.2deg);
+  z-index: 6;
+}
+.lb23-strip-vert {
+  left: 55.2%;
+  top: 29%;
+  width: 7.4%;
+  height: 39%;
+  flex-direction: column;
+  padding: 0.9% 1.1%;
+  transform: rotate(-3.5deg);
+  z-index: 3;
+  opacity: 0.92;
+}
+.lb23-strip-vert::before,
+.lb23-strip-vert::after {
+  display: none;
+}
+
+.lb23-frame-cell {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: #2b231d;
+  border-radius: 1.5px;
+  cursor: pointer;
+  transition: transform .24s ease, filter .24s ease, box-shadow .24s ease;
+}
+.lb23-frame-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.lb23-frame-cell:hover {
+  filter: brightness(1.09);
+  box-shadow: 0 0 0 1.5px rgba(233, 123, 40, 0.75);
+}
+
+/* 3-frame B&W sequence hover micro-preview */
+.lb23-strip-bw .lb23-frame-cell img {
+  filter: grayscale(0.95) contrast(1.08);
+  transition: transform .35s cubic-bezier(0.22,1,0.36,1), filter .3s ease;
+}
+.lb23-strip-bw .lb23-frame-cell:hover img,
+.lb23-strip-bw .lb23-frame-cell.seq-active img {
+  transform: scale(1.07);
+  filter: grayscale(0.45) sepia(0.18) contrast(1.1);
+}
+
+/* Hand-drawn papaya-orange grease pencil circle on 3rd B&W eye-contact frame */
+.lb23-grease-circle {
+  position: absolute;
+  inset: -7%;
+  pointer-events: none;
+  z-index: 4;
+}
+.lb23-margin-note {
+  position: absolute;
+  font-family: 'Caveat', 'Cormorant Garamond', cursive;
+  font-style: italic;
+  font-weight: 700;
+  color: #b54d22;
+  font-size: clamp(11px, 1.18vw, 17px);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* Loose matte analog prints */
+.lb23-print {
+  position: absolute;
+  background: #f9f3e3;
+  padding: 0.65%;
+  border-radius: 2px;
+  box-shadow: 0 7px 18px rgba(42, 26, 12, 0.28), 0 1px 3px rgba(0,0,0,0.22);
+  cursor: pointer;
+  transition: transform .28s cubic-bezier(0.22,1,0.36,1), box-shadow .28s ease;
+  z-index: 5;
+}
+.lb23-print:hover {
+  transform: scale(1.035) rotate(0deg) !important;
+  box-shadow: 0 12px 26px rgba(38, 22, 8, 0.38);
+  z-index: 9;
+}
+.lb23-print img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.lb23-print-hero {
+  left: 27.8%;
+  top: 10.2%;
+  width: 26.8%;
+  height: 32.5%;
+  transform: rotate(-3.2deg);
+  z-index: 6;
+}
+.lb23-print-lower {
+  left: 4.5%;
+  top: 66.8%;
+  width: 21.8%;
+  height: 24.5%;
+  transform: rotate(-4.5deg);
+}
+.lb23-print-square {
+  left: 2.8%;
+  top: 39.2%;
+  width: 9.6%;
+  height: 18.8%;
+  transform: rotate(-6.8deg);
+}
+.lb23-print-outtake {
+  left: 28.4%;
+  top: 74.5%;
+  width: 10.6%;
+  height: 18.5%;
+  transform: rotate(4.2deg);
+}
+
+/* Subtle scrapbook ink doodles on the glass */
+.lb23-doodle {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.72;
+  z-index: 4;
+}
+
+/* Translucent Washi Tape accent */
+.lb23-tape {
+  position: absolute;
+  width: 5.5%;
+  height: 2.2%;
+  background: rgba(236, 221, 186, 0.65);
+  box-shadow: 0 1px 2px rgba(60, 40, 20, 0.14);
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* =========================================================
+   SEMI-TRANSPARENT VELLUM HANDWRITTEN CHINESE DIARY
+   ========================================================= */
+.lb23-vellum {
+  position: absolute;
+  right: 2.4%;
+  top: 3.6%;
+  width: 37.8%;
+  height: 92.2%;
+  z-index: 12;
+  padding: 3.4% 3.6% 3.2% 3.8%;
+  border-radius: 3px;
+  cursor: pointer;
+  background:
+    linear-gradient(128deg, rgba(252, 247, 234, 0.80) 0%, rgba(244, 236, 218, 0.72) 52%, rgba(248, 241, 225, 0.82) 100%);
+  backdrop-filter: blur(1.4px);
+  -webkit-backdrop-filter: blur(1.4px);
+  box-shadow:
+    -5px 8px 22px rgba(48, 32, 16, 0.22),
+    inset 0 0 28px rgba(255, 250, 236, 0.55);
+  border: 1px solid rgba(212, 198, 170, 0.55);
+  transform: rotate(2.4deg);
+  transition:
+    right .56s cubic-bezier(0.22, 1, 0.36, 1),
+    top .56s cubic-bezier(0.22, 1, 0.36, 1),
+    transform .56s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow .45s ease,
+    background .45s ease;
+  color: #362519;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+/* Subtle diagonal fold crease across tracing paper */
+.lb23-vellum::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 48.6%,
+    rgba(130, 102, 68, 0.08) 49.6%,
+    rgba(255, 252, 244, 0.32) 50.4%,
+    transparent 51.6%
+  );
+}
+.lb23-vellum:hover {
+  box-shadow:
+    -8px 12px 28px rgba(44, 28, 12, 0.30),
+    inset 0 0 32px rgba(255, 250, 236, 0.65);
+}
+#lightbox-2023.letter-focused .lb23-vellum {
+  right: 30.5%;
+  top: 2.5%;
+  transform: rotate(-0.8deg) scale(1.045);
+  background:
+    linear-gradient(128deg, rgba(253, 248, 236, 0.87) 0%, rgba(247, 239, 222, 0.82) 52%, rgba(250, 244, 229, 0.88) 100%);
+  box-shadow:
+    0 22px 54px rgba(28, 16, 6, 0.42),
+    inset 0 0 34px rgba(255, 252, 242, 0.62);
+  z-index: 30;
+}
+
+.lb23-diary-date {
+  font-family: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', serif;
+  font-size: clamp(13px, 1.38vw, 20px);
+  color: #493121;
+  letter-spacing: 0.08em;
+  margin-bottom: 3.5%;
+}
+.lb23-diary-body {
+  font-family: 'Ma Shan Zheng', 'Zhi Mang Xing', 'KaiTi', 'STKaiti', serif;
+  font-size: clamp(13px, 1.32vw, 19.5px);
+  line-height: 1.72;
+  color: #352317;
+  letter-spacing: 0.04em;
+}
+.lb23-diary-body .strike {
+  text-decoration: line-through;
+  text-decoration-color: rgba(120, 74, 44, 0.72);
+  opacity: 0.68;
+  margin-right: 2px;
+}
+.lb23-diary-body .uline {
+  background-image: linear-gradient(transparent 84%, rgba(196, 94, 38, 0.65) 84%, rgba(196, 94, 38, 0.65) 95%, transparent 95%);
+  padding-bottom: 1px;
+}
+.lb23-diary-sign {
+  margin-top: 3%;
+  text-align: right;
+  font-family: 'Cormorant Garamond', 'Caveat', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(13px, 1.28vw, 19px);
+  color: #4a3120;
+  line-height: 1.45;
+}
+
+/* Fountain pen resting bottom-right */
+.lb23-pen {
+  position: absolute;
+  right: 1.4%;
+  bottom: 2.5%;
+  width: 3.2%;
+  height: 32%;
+  z-index: 15;
+  pointer-events: none;
+  transform: rotate(15deg);
+  filter: drop-shadow(3px 6px 6px rgba(24, 14, 6, 0.42));
+}
+
+/* =========================================================
+   DRAGGABLE VINTAGE BRASS & WALNUT MAGNIFYING GLASS (LOUPE)
+   ========================================================= */
+#lb23-loupe {
+  position: absolute;
+  left: 42.5%;
+  top: 67.5%;
+  width: 10.4%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  z-index: 24;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity .35s ease;
+}
+#lb23-loupe.is-dragging { cursor: grabbing; z-index: 36; }
+#lightbox-2023.letter-focused #lb23-loupe { opacity: 0.32; pointer-events: none; }
+
+.lb23-loupe-handle {
+  position: absolute;
+  left: 74%;
+  top: 72%;
+  width: 96%;
+  height: 22%;
+  transform-origin: left center;
+  transform: rotate(43deg);
+  border-radius: 3px 12px 12px 3px;
+  background: linear-gradient(180deg, #5d3a24 0%, #3d2213 55%, #26140a 100%);
+  box-shadow: 0 6px 12px rgba(18, 10, 4, 0.55), inset 0 1px 2px rgba(220, 175, 128, 0.32);
+  pointer-events: none;
+}
+.lb23-loupe-handle::before {
+  content: '';
+  position: absolute;
+  left: -4%;
+  top: -12%;
+  width: 18%;
+  height: 124%;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #d7b26d 0%, #8f682c 55%, #553b14 100%);
+}
+.lb23-loupe-ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 7%;
+  background: linear-gradient(135deg, #d8b572 0%, #8b652b 48%, #543a15 100%);
+  box-shadow:
+    0 10px 24px rgba(22, 12, 4, 0.52),
+    inset 0 2px 3px rgba(255, 245, 212, 0.5),
+    inset 0 -2px 4px rgba(32, 18, 6, 0.65);
+}
+.lb23-loupe-lens {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f5ebd4;
+  box-shadow: inset 0 0 14px rgba(48, 30, 12, 0.42);
+}
+.lb23-loupe-lens::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 48%),
+    radial-gradient(circle at 50% 50%, transparent 72%, rgba(72, 44, 18, 0.22) 100%);
+  pointer-events: none;
+  z-index: 8;
+}
+#lb23-loupe-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+#lb23-loupe-world > .lb23-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Secret handwritten annotations revealed ONLY inside the magnifying lens! */
+.lb23-secret-note {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  font-family: 'Ma Shan Zheng', 'Caveat', cursive;
+  color: #c94e1c;
+  text-shadow: 0 0 6px rgba(255, 246, 224, 0.92), 0 1px 2px rgba(255, 242, 210, 0.85);
+  z-index: 15;
+  white-space: nowrap;
+  transition: opacity .22s ease;
+}
+#lb23-loupe-world .lb23-secret-note {
+  opacity: 1 !important;
+}
+
+/* =========================================================
+   BOTTOM-LEFT TACTILE AGED BRASS TOGGLE POWER SWITCH
+   ========================================================= */
+#lb23-switch {
+  position: absolute;
+  left: clamp(22px, 3.6%, 54px);
+  bottom: clamp(3px, 0.55vw, 9px);
+  height: clamp(18px, 1.75vw, 24px);
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(180deg, #b89251 0%, #86632a 55%, #65471a 100%);
+  border: 1px solid rgba(242, 214, 154, 0.45);
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.65), inset 0 1px 1px rgba(255,244,208,0.45);
+  cursor: pointer;
+  z-index: 40;
+  font-family: 'Courier New', monospace;
+  font-size: clamp(7.5px, 0.65vw, 9.5px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #2b1a09;
+  transition: filter .2s ease, transform .15s ease;
+}
+#lb23-switch:hover {
+  filter: brightness(1.12);
+}
+.lb23-switch-knob {
+  width: 14px;
+  height: 10px;
+  border-radius: 5px;
+  background: radial-gradient(circle at 35% 30%, #f6dfaa 0%, #9c7432 70%, #4d3512 100%);
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.65);
+  transform: translateX(4px);
+  transition: transform .18s ease;
+}
+#lb23-switch.is-off .lb23-switch-knob {
+  transform: translateX(-4px);
+}
+
+/* =========================================================
+   PHOTO ENLARGE & 3D FLIP-FOR-BACK-NOTE MODAL
+   ========================================================= */
+#lb23-inspect {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 15, 8, 0.56);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .32s ease, visibility .32s;
+  perspective: 1100px;
+}
+#lb23-inspect.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.lb23-flip-card {
+  position: relative;
+  width: min(52%, 520px);
+  aspect-ratio: 4 / 3;
+  transform-style: preserve-3d;
+  transition: transform .68s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+.lb23-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+.lb23-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 4px;
+  background: #f9f2e1;
+  padding: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+.lb23-flip-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.lb23-flip-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10% 12%;
+  background:
+    radial-gradient(circle at 50% 45%, #faf3e2 0%, #ede0c4 100%);
+  color: #3d2a1c;
+}
+.lb23-back-meta {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: #9b5227;
+  margin-bottom: 14px;
+}
+.lb23-back-note {
+  font-family: 'Ma Shan Zheng', 'KaiTi', serif;
+  font-size: clamp(18px, 1.9vw, 24px);
+  line-height: 1.75;
+  color: #362417;
+}
+.lb23-back-sub {
+  margin-top: 18px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  color: #7c5c42;
+}
+</style>
+
+<!-- 2023 Hidden Burnout Archive: Vintage Leather & Walnut Backlit Lightbox -->
+<div id="lightbox-2023" role="dialog" aria-modal="true" aria-label="2023 深夜观片灯箱私藏档案">
+  <div class="lb23-frame">
+    <span class="lb23-rivet tl"></span>
+    <span class="lb23-rivet tr"></span>
+    <span class="lb23-rivet bl"></span>
+    <span class="lb23-rivet br"></span>
+
+    <div class="lb23-bevel">
+      <div class="lb23-glass" id="lb23-glass">
+        <div class="lb23-scene" id="lb23-scene">
+          <div class="lb23-photo-layer">
+            <!-- Washi tape accents -->
+            <div class="lb23-tape" style="left:11%;top:3.5%;transform:rotate(-11deg);"></div>
+            <div class="lb23-tape" style="left:41%;top:8.2%;transform:rotate(5deg);"></div>
+
+            <!-- Top-left 35mm Color Film Strip -->
+            <div class="lb23-film-strip lb23-strip-top">
+              <span class="lb23-strip-code">2023 · 81-04 · KODAK 400</span>
+              <div class="lb23-frame-cell" data-lb-photo="suzuka" data-date="2023.09.24 · SUZUKA" data-note="第一次一起站上领奖台，喷出香槟那一秒你下意识回头看他，两个人都笑得睁不开眼。" data-sub="First Double Podium · #81 & #4">
+                <img src="media/lightbox-2023/02_strip_suzuka.webp" alt="2023 Suzuka Double Podium" draggable="false"/>
+              </div>
+              <div class="lb23-frame-cell" data-lb-photo="firstmeet" data-date="2023.02 · MTC WOKING" data-note="年初第一次并肩坐下的时候还有点微微拘谨，谁也没想到后面会一起走这么远。" data-sub="First Meeting · Season 2023">
+                <img src="media/lightbox-2023/03_strip_firstmeet.webp" alt="2023 First Meeting" draggable="false"/>
+              </div>
+              <div class="lb23-frame-cell" data-lb-photo="minigame" data-date="2023 · PADDOCK" data-note="明明是随便玩的小游戏，凑近框住脸的那一下却比任何官方合照都更让人心动。" data-sub="Warming Up · 04 / 81">
+                <img src="media/lightbox-2023/04_strip_minigame.webp" alt="2023 Mini Game" draggable="false"/>
+              </div>
+            </div>
+
+            <!-- Hero Larger Loose Vintage Color Print -->
+            <div class="lb23-print lb23-print-hero" data-lb-photo="hero" data-date="2023.10.22 · AUSTIN GP" data-note="奥斯汀猜歌词名场面。戴着牛仔帽和木瓜橙羽毛围巾，那句“It's a love story~ YES.”成了整年最甜的注脚。" data-sub="Austin · Still side by side.">
+              <img src="media/lightbox-2023/01_hero_austin.webp" alt="2023 Austin Candid" draggable="false"/>
+              <div class="lb23-secret-note" style="left:12%;bottom:8%;font-size:15px;">“It's a love story~ YES.” ☆</div>
+            </div>
+
+            <!-- Subtle Scrapbook Hand-drawn Doodles (Checkered Flag, Mini Helmet, Hollow Stars) -->
+            <svg class="lb23-doodle" style="left:17.2%;top:31.5%;width:10.5%;" viewBox="0 0 120 56" fill="none" stroke="#473324" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 48 L22 10 M22 12 C32 8 38 16 48 12 L44 30 C34 34 28 26 18 30 Z"/>
+              <path d="M27 11 L24 28 M34 12 L31 29 M41 13 L38 30 M20 20 C30 16 36 24 46 20"/>
+              <path d="M74 36 C70 22 79 11 93 13 C106 15 110 26 108 35 C106 42 97 44 82 43 Z"/>
+              <path d="M88 21 L107 23 L105 31 L86 29 Z" fill="rgba(233,123,40,0.22)"/>
+            </svg>
+            <svg class="lb23-doodle" style="left:5.8%;top:59.5%;width:2.1%;" viewBox="0 0 24 24" fill="none" stroke="#5a3e28" stroke-width="1.5">
+              <path d="M12 2 L14.5 9 L22 9.5 L16 14 L18 21.5 L12 17 L6 21.5 L8 14 L2 9.5 L9.5 9 Z"/>
+            </svg>
+            <svg class="lb23-doodle" style="left:52.2%;top:64.5%;width:2.3%;" viewBox="0 0 24 24" fill="none" stroke="#5a3e28" stroke-width="1.5">
+              <path d="M12 2 L14.5 9 L22 9.5 L16 14 L18 21.5 L12 17 L6 21.5 L8 14 L2 9.5 L9.5 9 Z"/>
+            </svg>
+
+            <!-- Vertical background film strip partially glowing underneath the translucent vellum -->
+            <div class="lb23-film-strip lb23-strip-vert" aria-hidden="true">
+              <div class="lb23-frame-cell"><img src="media/lightbox-2023/02_strip_suzuka.webp" alt="" draggable="false"/></div>
+              <div class="lb23-frame-cell"><img src="media/lightbox-2023/03_strip_firstmeet.webp" alt="" draggable="false"/></div>
+              <div class="lb23-frame-cell"><img src="media/lightbox-2023/04_strip_minigame.webp" alt="" draggable="false"/></div>
+            </div>
+
+            <!-- Small Square Vintage Candid Print (Left) -->
+            <div class="lb23-print lb23-print-square" data-lb-photo="sq" data-date="2023.10 · AUSTIN" data-note="镜头刚移开半秒，他还在低头偷笑。" data-sub="Outtake · #4">
+              <img src="media/lightbox-2023/01_hero_austin.webp" style="object-position:76% 32%;" alt="Candid Smile" draggable="false"/>
+            </div>
+
+            <!-- Center-left 3-Frame B&W Consecutive Sequence Strip -->
+            <div class="lb23-margin-note" style="left:45.2%;top:43.8%;transform:rotate(5deg);">04 ↔ 81</div>
+            <div class="lb23-film-strip lb23-strip-bw" id="lb23-bw-strip">
+              <span class="lb23-strip-code">2023 · 81-04 · 14A · 14B · 14C</span>
+              <div class="lb23-frame-cell" data-seq="0" data-lb-photo="bw1" data-date="2023 · FRAME 14A" data-note="三帧连拍第一格：各自听着问题，还没意识到下一秒要笑场。" data-sub="Sequence 1 / 3">
+                <img src="media/lightbox-2023/05_bw_seq1.webp" alt="Sequence 1" draggable="false"/>
+              </div>
+              <div class="lb23-frame-cell" data-seq="1" data-lb-photo="bw2" data-date="2023 · FRAME 14B" data-note="三帧连拍第二格：转过头确认对方的反应。" data-sub="Sequence 2 / 3">
+                <img src="media/lightbox-2023/06_bw_seq2.webp" alt="Sequence 2" draggable="false"/>
+              </div>
+              <div class="lb23-frame-cell" data-seq="2" data-lb-photo="bw3" data-date="2023 · FRAME 14C ★" data-note="三帧连拍第三格：视线撞上的那一秒，两个人都没忍住先笑了。" data-sub="Hold on this frame · 04 ↔ 81">
+                <img src="media/lightbox-2023/07_bw_seq3.webp" alt="Sequence 3 Eye Contact" draggable="false"/>
+                <svg class="lb23-grease-circle" viewBox="0 0 120 96" fill="none">
+                  <ellipse cx="60" cy="48" rx="51" ry="39" stroke="#C85224" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="280 8" transform="rotate(-4 60 48)"/>
+                </svg>
+                <div class="lb23-secret-note" style="left:10%;bottom:10%;font-size:13px;">这一秒他先笑的 ☆<br><span style="font-family:'Courier New',monospace;font-size:9px;letter-spacing:.08em;">23:14 · 81↔4</span></div>
+              </div>
+            </div>
+
+            <!-- Lower-Left Loose Vintage Print -->
+            <div class="lb23-print lb23-print-lower" data-lb-photo="lie" data-date="2023 · LIE DETECTOR TEST" data-note="测谎仪桌面下的小动作和互相拷问，好像不用多说什么，就已经懂了彼此的节奏。" data-sub="2023 · Lie Detector Test">
+              <img src="media/lightbox-2023/08_lower_liedetector.webp" alt="2023 Lie Detector Test" draggable="false"/>
+            </div>
+
+            <!-- Lower-Center Rear-View Outtake -->
+            <div class="lb23-print lb23-print-outtake" data-lb-photo="rear" data-date="2023 · OUTTAKE 01" data-note="留给深夜的一张背影底片：无论走过多少个弯道，依然并肩站在风里。" data-sub="MEL — BRS · 81 & 4">
+              <img src="media/lightbox-2023/09_outtake_rear.webp" alt="2023 Rear Outtake" draggable="false"/>
+              <div class="lb23-secret-note" style="left:8%;bottom:8%;font-size:12px;">Still side by side.</div>
+            </div>
+          </div>
+
+          <!-- Right Side: Semi-Transparent Vellum Handwritten Chinese Diary -->
+          <div class="lb23-vellum" id="lb23-vellum" title="点击硫酸纸手写信居中细读">
+            <div>
+              <div class="lb23-diary-date">2023 · 秋末深夜</div>
+              <div class="lb23-diary-body">
+                翻出这一年没贴进手账的<span class="strike">照片</span>底片，才发现最让人心软的瞬间，往往不在镜头正中央。<br>
+                从年初并肩坐下时的微微拘谨，到铃鹿领奖台喷出香槟那一刻，你下意识回头看他的眼神——好像不用多说什么，就已经懂了彼此的节奏。<br>
+                那些围场走廊里藏不住的笑意、采访话筒旁的小声打趣，都被胶片悄悄留了下来。<br>
+                希望往后很多个赛季，你们依然像今年一样，<span class="uline">并肩站在风里。</span>
+              </div>
+            </div>
+            <div class="lb23-diary-sign">
+              Still side by side.<br>— 81 · 4 ☆
+            </div>
+          </div>
+
+          <!-- Vintage Fountain Pen Silhouette on Right Rim -->
+          <svg class="lb23-pen" viewBox="0 0 36 260" aria-hidden="true">
+            <defs>
+              <linearGradient id="penWood" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#2a170c"/>
+                <stop offset="45%" stop-color="#603a22"/>
+                <stop offset="100%" stop-color="#1e1008"/>
+              </linearGradient>
+              <linearGradient id="penGold" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#7c5924"/>
+                <stop offset="50%" stop-color="#ebd092"/>
+                <stop offset="100%" stop-color="#69481a"/>
+              </linearGradient>
+            </defs>
+            <rect x="8" y="10" width="20" height="190" rx="9" fill="url(#penWood)"/>
+            <rect x="7" y="88" width="22" height="10" rx="2" fill="url(#penGold)"/>
+            <path d="M10 200 L26 200 L22 230 L14 230 Z" fill="url(#penWood)"/>
+            <path d="M14 230 L22 230 L18 254 Z" fill="url(#penGold)"/>
+            <line x1="18" y1="234" x2="18" y2="253" stroke="#2d1c0c" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <!-- Draggable Vintage Brass & Walnut Magnifying Glass (Loupe) -->
+        <div id="lb23-loupe" title="拖动黄铜放大镜查看胶片细节与隐藏批注">
+          <div class="lb23-loupe-handle"></div>
+          <div class="lb23-loupe-ring">
+            <div class="lb23-loupe-lens" id="lb23-loupe-lens">
+              <div id="lb23-loupe-world"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo Enlarge & Flip-Back Inspection Modal -->
+        <div id="lb23-inspect" aria-hidden="true">
+          <div class="lb23-flip-card" id="lb23-flip-card" title="点击照片翻面查看背面铅笔批注">
+            <div class="lb23-flip-face lb23-flip-front">
+              <img id="lb23-inspect-img" src="" alt=""/>
+            </div>
+            <div class="lb23-flip-face lb23-flip-back">
+              <div class="lb23-back-meta" id="lb23-back-meta"></div>
+              <div class="lb23-back-note" id="lb23-back-note"></div>
+              <div class="lb23-back-sub" id="lb23-back-sub"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-Left Aged Brass Toggle Power Switch (Return to Scrapbook) -->
+    <button type="button" id="lb23-switch" aria-label="拨动黄铜开关关闭灯箱，返回手账" title="拨动开关关闭灯箱 · 返回手账">
+      <span>OFF</span>
+      <span class="lb23-switch-knob"></span>
+      <span>ON</span>
+    </button>
+  </div>
+</div>
+
+<script id="landoscar-bgm-lightbox-script">
 (()=>{
-const $=id=>document.getElementById(id),w=$('tyre'),disc=$('disc'),pic=$('proof'),c=$('mist'),g=c.getContext('2d'),song=new Audio('media/paddock23.wav'),motor=new Audio($('audio-f1-roar').src),tau=Math.PI*2,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-song.loop=true;song.volume=.68;motor.volume=.27;
-let drag,angle=0,pos=0,v=0,last=0,raf=0,burn=0,shown=false,clouds=[],fog,fade;
-function texture(){
- let a=document.createElement('canvas');a.width=a.height=256;let h=a.getContext('2d'),im=h.createImageData(256,256),r=Float32Array.from({length:65536},()=>Math.random());
- const mix=(a,b,t)=>a+(b-a)*t*t*(3-2*t),val=(i,j)=>r[(i&255)+256*(j&255)];
- function noise(x,y){let i=Math.floor(x),j=Math.floor(y);return mix(mix(val(i,j),val(i+1,j),x-i),mix(val(i,j+1),val(i+1,j+1),x-i),y-j)}
- for(let k=0;k<65536;k++){
- let x=(k%256-128)/128,y=((k>>8)-128)/128,u=x*3+noise(x*3,y*3)*2,l=y*3+noise(x*3+12,y*3)*2,t=0;
- for(let f=1;f<=32;f*=2)t+=(noise(f*u,f*l)-.5)/f**.73;
- let b=235+t*24;im.data.set([b+6,b+4,b,Math.max(0,1-x*x-y*y)**1.5*Math.max(0,.47+t)*221],4*k)}
- h.putImageData(im,0,0);return a
-}
-function puff(t,strong){
- fog??=texture();clouds.push({t,x:550+Math.random()*36-18,y:463,dx:(Math.random()-.62)*(strong?325:90),dy:strong?150+Math.random()*135:64,r:strong?180+Math.random()*215:83,life:strong?1550:680,a:Math.random()*6});
-}
-function wake(){if(!raf)raf=requestAnimationFrame(frame)}
-function frame(t){
- raf=0;let dt=Math.min(.045,(t-last)/1000);last=t;
- if(burn){let age=t-burn;
- angle+=dt*(reduce?0:42*Math.max(0,1-age/1500));
- if(age<1100&&!reduce&&clouds.length<49)puff(t,true);
- if(age>820&&!shown){shown=true;pic.classList.add('show')}
- if(age>1860){burn=0;motor.pause();song.volume=.68}}
- else if(!drag){v+=((song.paused?0:1.52)-v)*(1-Math.exp(-dt*5));angle+=v*dt}
- disc.setAttribute('transform','rotate('+angle*360/tau+')');
- $('clock23').setAttribute('stroke-dasharray',(drag?pos:0)+' 1');
- if(clouds.length){c.hidden=false;g.clearRect(0,0,960,540);clouds=clouds.filter(o=>t-o.t<o.life);
- for(let o of clouds){let f=(t-o.t)/o.life,r=40+o.r*Math.sqrt(f);g.save();g.translate(o.x+o.dx*f,o.y-o.dy*f);g.rotate(o.a+f*1.6);g.globalAlpha=.78*Math.sin(f*Math.PI);g.drawImage(fog,-r/2,-r/2,r,r);g.restore()}}
- else c.hidden=true;
- if(burn||clouds.length||!song.paused||Math.abs(v)>.015||drag)wake()
-}
-function close(){burn=0;shown=false;pic.classList.remove('show');motor.pause();song.volume=.68;clouds=[];c.hidden=true}
-function start(){if(burn||shown)return;burn=performance.now();v=0;song.volume=.14;motor.currentTime=0;motor.play().catch(()=>{});wake()}
-function toggle(){if(shown||burn)return close();if(song.paused)song.play().catch(()=>{});else song.pause();wake()}
-song.onplay=()=>{w.setAttribute('aria-pressed','true');wake()};song.onpause=()=>w.setAttribute('aria-pressed','false');
-pic.onclick=close;
-w.onclick=e=>{if(e.detail===0)toggle()};
-function rad(e){let b=w.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)}
-w.onpointerdown=e=>{if(e.button||drag)return;e.stopPropagation();w.setPointerCapture(e.pointerId);pos=song.currentTime/(song.duration||16);drag={id:e.pointerId,a:rad(e),t:e.timeStamp,history:[],sum:0,x:e.clientX,y:e.clientY,playing:!song.paused};v=0}
-w.onpointermove=e=>{let d=drag;if(!d||e.pointerId!==d.id||shown||burn)return;
- if(!d.sum&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<5)return;
- let a=rad(e),step=Math.atan2(Math.sin(a-d.a),Math.cos(a-d.a));d.a=a;
- if(!d.sum)song.pause();angle+=step;d.sum+=Math.abs(step);pos=(pos+step/tau+1)%1;
- d.history.push([e.timeStamp,step]);d.history=d.history.filter(h=>e.timeStamp-h[0]<190);
- let speed=Math.abs(d.history.reduce((v,h)=>v+h[1],0));
- if(speed>1.48){if(d.playing)song.play().catch(()=>{});drag=null;start();return}
- if(speed>.62&&clouds.length<5&&!reduce)puff(performance.now(),false);
- if(song.readyState&&e.timeStamp-d.t>42){song.currentTime=pos*song.duration;d.t=e.timeStamp}wake()}
-w.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;let d=drag;drag=null;if(!d.sum)return toggle();song.currentTime=pos*(song.duration||16);if(d.playing)song.play().catch(()=>{});wake()}
-w.onpointercancel=()=>{drag=null;wake()};
-w.onkeydown=e=>{if(e.key==='Escape')close();if(e.key.toLowerCase()==='b')start();if(e.key.startsWith('Arrow')){e.preventDefault();song.currentTime=(song.currentTime+(e.key==='ArrowLeft'?-1:1)+16)%16;wake()}}
-function reset(){song.pause();drag=null;close()}
-for(let name of ['page-turn-start','projector-start','book-closed'])window.addEventListener('scrapbook:'+name,reset)
-document.addEventListener('pointerdown',e=>{if(!w.contains(e.target)&&!pic.contains(e.target))reset()},true)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()})
-wake()
-})()
+  const $ = id => document.getElementById(id);
+
+  /* =========================================================
+     1. 4-YEAR FULL-SONG BGM ENGINE (Golden Start + Web Audio Lightbox Filter)
+     ========================================================= */
+  const TRACKS = {
+    '2023': { src: 'media/bgm-2023.mp3', start: 63.5, title: 'Love Story' },
+    '2024': { src: 'media/bgm-2024.mp3', start: 1.5,  title: 'BIRDS OF A FEATHER' },
+    '2025': { src: 'media/bgm-2025.mp3', start: 41.0, title: 'Cinnamon Girl' },
+    '2026': { src: 'media/bgm-2026.mp3', start: 1.0,  title: 'Somewhere Only We Know' }
+  };
+
+  const bgmState = {
+    activeYear: null,
+    activeTrigger: null,
+    audios: {},
+    hasStarted: {},
+    fadeTimers: {},
+    lightboxFilterOn: false,
+    ctx: null,
+    filterNode: null,
+    masterGain: null,
+    crackleNode: null,
+    crackleGain: null,
+    sourcesConnected: {}
+  };
+
+  function ensureWebAudio() {
+    if (!bgmState.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      const ctx = new AC();
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 20000;
+      filter.Q.value = 0.85;
+      const gain = ctx.createGain();
+      gain.gain.value = 1;
+      filter.connect(gain).connect(ctx.destination);
+      bgmState.ctx = ctx;
+      bgmState.filterNode = filter;
+      bgmState.masterGain = gain;
+    }
+    if (bgmState.ctx.state === 'suspended') {
+      bgmState.ctx.resume().catch(()=>{});
+    }
+    return bgmState.ctx;
+  }
+
+  function setCrackle(on) {
+    const ctx = bgmState.ctx;
+    if (!ctx) return;
+    if (!on) {
+      if (bgmState.crackleGain) {
+        bgmState.crackleGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25);
+      }
+      return;
+    }
+    if (!bgmState.crackleNode) {
+      const len = ctx.sampleRate * 3;
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        const hiss = (Math.random() * 2 - 1) * 0.025;
+        const pop = Math.random() < 0.0007 ? (Math.random() * 0.55) : 0;
+        data[i] = hiss + pop;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 1950;
+      bp.Q.value = 0.8;
+      const cg = ctx.createGain();
+      cg.gain.value = 0.0001;
+      src.connect(bp).connect(cg).connect(ctx.destination);
+      src.start();
+      bgmState.crackleNode = src;
+      bgmState.crackleGain = cg;
+    }
+    bgmState.crackleGain.gain.setTargetAtTime(0.028, ctx.currentTime, 0.35);
+  }
+
+  function getAudio(year) {
+    if (!bgmState.audios[year] && TRACKS[year]) {
+      const a = new Audio(TRACKS[year].src);
+      a.preload = 'metadata';
+      a.volume = 0;
+      a.addEventListener('ended', () => {
+        // After reaching end of full song, loop smoothly from 00:00
+        a.currentTime = 0;
+        a.play().catch(()=>{});
+      });
+      bgmState.audios[year] = a;
+    }
+    return bgmState.audios[year];
+  }
+
+  function connectAudioGraph(year, audio) {
+    if (bgmState.sourcesConnected[year]) return;
+    try {
+      const ctx = ensureWebAudio();
+      if (!ctx) return;
+      const node = ctx.createMediaElementSource(audio);
+      node.connect(bgmState.filterNode);
+      bgmState.sourcesConnected[year] = true;
+    } catch (e) {
+      // Fallback: plain HTMLAudio playback works natively
+    }
+  }
+
+  function fadeVolume(year, audio, target, ms, onDone) {
+    clearInterval(bgmState.fadeTimers[year]);
+    const steps = Math.max(1, Math.round(ms / 30));
+    const startVol = audio.volume;
+    let step = 0;
+    bgmState.fadeTimers[year] = setInterval(() => {
+      step++;
+      const t = Math.min(1, step / steps);
+      audio.volume = Math.max(0, Math.min(1, startVol + (target - startVol) * t));
+      if (t >= 1) {
+        clearInterval(bgmState.fadeTimers[year]);
+        if (onDone) onDone();
+      }
+    }, 30);
+  }
+
+  function clearTriggerClasses() {
+    document.querySelectorAll('.bgm-playing').forEach(el => el.classList.remove('bgm-playing'));
+  }
+
+  function playYear(year, triggerEl) {
+    const audio = getAudio(year);
+    if (!audio) return;
+    // Stop other years smoothly
+    Object.keys(bgmState.audios).forEach(y => {
+      if (y !== year) stopYear(y, 450);
+    });
+    connectAudioGraph(year, audio);
+    if (!bgmState.hasStarted[year]) {
+      bgmState.hasStarted[year] = true;
+      const seekToGolden = () => {
+        const t = TRACKS[year].start || 0;
+        if (audio.duration && t < audio.duration - 2) audio.currentTime = t;
+      };
+      if (audio.readyState >= 1) seekToGolden();
+      else audio.addEventListener('loadedmetadata', seekToGolden, { once: true });
+    }
+    bgmState.activeYear = year;
+    bgmState.activeTrigger = triggerEl || null;
+    clearTriggerClasses();
+    if (triggerEl) triggerEl.classList.add('bgm-playing');
+    audio.play().then(() => {
+      fadeVolume(year, audio, 0.72, 1200);
+    }).catch(()=>{});
+  }
+
+  function stopYear(year, fadeMs = 750) {
+    const audio = bgmState.audios[year];
+    if (!audio) return;
+    if (bgmState.activeYear === year) {
+      clearTriggerClasses();
+      bgmState.activeYear = null;
+      bgmState.activeTrigger = null;
+    }
+    if (!audio.paused) {
+      fadeVolume(year, audio, 0, fadeMs, () => { audio.pause(); });
+    }
+  }
+
+  function stopAll() {
+    Object.keys(bgmState.audios).forEach(y => stopYear(y, 400));
+    setLightboxFilter(false);
+  }
+
+  function toggleYear(year, triggerEl) {
+    const audio = getAudio(year);
+    if (!audio) return;
+    if (bgmState.activeYear === year && !audio.paused) {
+      stopYear(year, 750);
+    } else {
+      playYear(year, triggerEl);
+    }
+  }
+
+  function setLightboxFilter(on) {
+    bgmState.lightboxFilterOn = !!on;
+    const ctx = ensureWebAudio();
+    if (ctx && bgmState.filterNode) {
+      const now = ctx.currentTime;
+      bgmState.filterNode.frequency.cancelScheduledValues(now);
+      bgmState.filterNode.frequency.setTargetAtTime(on ? 1150 : 20000, now, 0.28);
+      setCrackle(on);
+    }
+  }
+
+  function playMechanicalClick() {
+    try {
+      const ctx = ensureWebAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(95, now + 0.045);
+      g.gain.setValueAtTime(0.22, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+      osc.connect(g).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    } catch (e) {}
+  }
+
+  window.YearBgm = {
+    play: playYear,
+    stop: stopYear,
+    toggle: toggleYear,
+    stopAll: stopAll,
+    getAudio: getAudio,
+    setLightboxFilter: setLightboxFilter,
+    isPlaying: y => bgmState.activeYear === y && bgmState.audios[y] && !bgmState.audios[y].paused
+  };
+
+  /* =========================================================
+     2. 2023 HAND-DRAWN F1 TIRE + BURNOUT SMOKE + LIGHTBOX ENTRY
+     ========================================================= */
+  const w = $('tyre');
+  const disc = $('disc');
+  const c = $('mist');
+  const g = c ? c.getContext('2d') : null;
+  const motor = new Audio($('audio-f1-roar') ? $('audio-f1-roar').src : 'media/audio-f1-roar-39940a90d0.mp3');
+  const tau = Math.PI * 2;
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  motor.volume = 0.24;
+
+  const song23 = getAudio('2023');
+  let drag, angle = 0, pos = 0, v = 0, last = 0, raf = 0, burn = 0, clouds = [], fog;
+  let lbOpen = false;
+
+  function texture() {
+    let a = document.createElement('canvas'); a.width = a.height = 256;
+    let h = a.getContext('2d'), im = h.createImageData(256, 256), r = Float32Array.from({ length: 65536 }, () => Math.random());
+    const mix = (a, b, t) => a + (b - a) * t * t * (3 - 2 * t), val = (i, j) => r[(i & 255) + 256 * (j & 255)];
+    function noise(x, y) { let i = Math.floor(x), j = Math.floor(y); return mix(mix(val(i, j), val(i + 1, j), x - i), mix(val(i, j + 1), val(i + 1, j + 1), x - i), y - j); }
+    for (let k = 0; k < 65536; k++) {
+      let x = (k % 256 - 128) / 128, y = ((k >> 8) - 128) / 128, u = x * 3 + noise(x * 3, y * 3) * 2, l = y * 3 + noise(x * 3 + 12, y * 3) * 2, t = 0;
+      for (let f = 1; f <= 32; f *= 2) t += (noise(f * u, f * l) - .5) / f ** .73;
+      let b = 236 + t * 22;
+      im.data.set([b + 5, b + 3, b, Math.max(0, 1 - x * x - y * y) ** 1.45 * Math.max(0, .5 + t) * 235], 4 * k);
+    }
+    h.putImageData(im, 0, 0); return a;
+  }
+
+  function puff(t, strong) {
+    fog ??= texture();
+    clouds.push({
+      t,
+      x: 540 + (Math.random() - .5) * 60,
+      y: 458,
+      dx: (Math.random() - .54) * (strong ? 520 : 100),
+      dy: strong ? 190 + Math.random() * 240 : 68,
+      r: strong ? 240 + Math.random() * 280 : 88,
+      life: strong ? 1650 : 680,
+      a: Math.random() * 6
+    });
+  }
+
+  function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  function frame(t) {
+    raf = 0;
+    let dt = Math.min(.045, (t - last) / 1000); last = t;
+    if (burn) {
+      let age = t - burn;
+      angle += dt * (reduce ? 0 : 46 * Math.max(0, 1 - age / 1450));
+      if (age < 1050 && !reduce && clouds.length < 58) puff(t, true);
+      if (age > 780 && !lbOpen) {
+        openLightbox2023();
+      }
+      if (age > 1750) {
+        burn = 0;
+        motor.pause();
+        if (w) w.classList.remove('is-burnout');
+      }
+    } else if (!drag) {
+      const playing23 = !song23.paused;
+      v += ((playing23 ? 1.52 : 0) - v) * (1 - Math.exp(-dt * 5));
+      angle += v * dt;
+    }
+    if (disc) disc.setAttribute('transform', 'rotate(' + (angle * 360 / tau) + ')');
+    const clock = $('clock23');
+    if (clock) clock.setAttribute('stroke-dasharray', (drag ? pos : 0) + ' 1');
+    if (g && clouds.length) {
+      c.hidden = false;
+      g.clearRect(0, 0, 960, 540);
+      clouds = clouds.filter(o => t - o.t < o.life);
+      for (let o of clouds) {
+        let f = (t - o.t) / o.life, r = 44 + o.r * Math.sqrt(f);
+        g.save();
+        g.translate(o.x + o.dx * f, o.y - o.dy * f);
+        g.rotate(o.a + f * 1.6);
+        g.globalAlpha = .82 * Math.sin(f * Math.PI);
+        g.drawImage(fog, -r / 2, -r / 2, r, r);
+        g.restore();
+      }
+    } else if (c) {
+      c.hidden = true;
+    }
+    if (burn || clouds.length || !song23.paused || Math.abs(v) > .015 || drag) wake();
+  }
+
+  function startBurnout() {
+    if (burn || lbOpen) return;
+    burn = performance.now();
+    v = 0;
+    if (w) w.classList.add('is-burnout');
+    motor.currentTime = 0;
+    motor.play().catch(()=>{});
+    if (song23.paused) playYear('2023', w);
+    wake();
+  }
+
+  function toggleTyre23() {
+    if (burn) return;
+    toggleYear('2023', w);
+    wake();
+  }
+
+  song23.addEventListener('play', () => {
+    if (w) { w.setAttribute('aria-pressed', 'true'); w.classList.add('is-playing'); }
+    wake();
+  });
+  song23.addEventListener('pause', () => {
+    if (w) { w.setAttribute('aria-pressed', 'false'); w.classList.remove('is-playing'); }
+  });
+
+  if (w) {
+    w.onclick = e => { if (e.detail === 0) toggleTyre23(); };
+    function rad(e) { let b = w.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2); }
+    w.onpointerdown = e => {
+      if (e.button || drag || lbOpen) return;
+      e.stopPropagation();
+      w.setPointerCapture(e.pointerId);
+      pos = song23.duration ? (song23.currentTime / song23.duration) : 0;
+      drag = { id: e.pointerId, a: rad(e), t: e.timeStamp, history: [], sum: 0, x: e.clientX, y: e.clientY, playing: !song23.paused };
+      v = 0;
+    };
+    w.onpointermove = e => {
+      let d = drag; if (!d || e.pointerId !== d.id || lbOpen || burn) return;
+      if (!d.sum && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5) return;
+      let a = rad(e), step = Math.atan2(Math.sin(a - d.a), Math.cos(a - d.a)); d.a = a;
+      if (!d.sum && !song23.paused) song23.pause();
+      angle += step; d.sum += Math.abs(step);
+      pos = (pos + step / tau + 1) % 1;
+      d.history.push([e.timeStamp, step]); d.history = d.history.filter(h => e.timeStamp - h[0] < 195);
+      let speed = Math.abs(d.history.reduce((acc, h) => acc + h[1], 0));
+      if (speed > 1.42) {
+        drag = null;
+        startBurnout();
+        return;
+      }
+      if (speed > .62 && clouds.length < 6 && !reduce) puff(performance.now(), false);
+      if (song23.readyState && song23.duration && e.timeStamp - d.t > 45) {
+        song23.currentTime = pos * song23.duration;
+        d.t = e.timeStamp;
+      }
+      wake();
+    };
+    w.onpointerup = e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      let d = drag; drag = null;
+      if (!d.sum) return toggleTyre23();
+      if (song23.duration) song23.currentTime = pos * song23.duration;
+      if (d.playing) song23.play().catch(()=>{});
+      wake();
+    };
+    w.onpointercancel = () => { drag = null; wake(); };
+    w.onkeydown = e => {
+      if (e.key === 'Escape' && lbOpen) closeLightbox2023();
+      if (e.key.toLowerCase() === 'b') startBurnout();
+    };
+  }
+
+  /* =========================================================
+     3. 2023 VINTAGE LIGHTBOX INTERACTIONS (Loupe, Letter, Flip, Switch)
+     ========================================================= */
+  const lb = $('lightbox-2023');
+  const lbGlass = $('lb23-glass');
+  const lbScene = $('lb23-scene');
+  const lbLoupe = $('lb23-loupe');
+  const lbLens = $('lb23-loupe-lens');
+  const lbWorld = $('lb23-loupe-world');
+  const lbVellum = $('lb23-vellum');
+  const lbSwitch = $('lb23-switch');
+  const lbInspect = $('lb23-inspect');
+  const lbFlipCard = $('lb23-flip-card');
+
+  const LOUPE_ZOOM = 1.82;
+  let loupePct = { x: 42.5, y: 67.5 };
+  let loupeCloneBuilt = false;
+
+  function buildLoupeClone() {
+    if (!lbScene || !lbWorld) return;
+    lbWorld.innerHTML = '';
+    const clone = lbScene.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    lbWorld.appendChild(clone);
+    loupeCloneBuilt = true;
+    syncLoupeLens();
+  }
+
+  function syncLoupeLens() {
+    if (!lbGlass || !lbLens || !lbWorld || !loupeCloneBuilt) return;
+    const gw = lbGlass.clientWidth;
+    const gh = lbGlass.clientHeight;
+    if (!gw || !gh) return;
+    lbWorld.style.width = gw + 'px';
+    lbWorld.style.height = gh + 'px';
+    const cx = (loupePct.x / 100) * gw;
+    const cy = (loupePct.y / 100) * gh;
+    const lw = lbLens.clientWidth;
+    const lh = lbLens.clientHeight;
+    const tx = lw / 2 - cx * LOUPE_ZOOM;
+    const ty = lh / 2 - cy * LOUPE_ZOOM;
+    lbWorld.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${LOUPE_ZOOM})`;
+  }
+
+  function openLightbox2023() {
+    if (!lb || lbOpen) return;
+    lbOpen = true;
+    lb.classList.remove('is-powering-off', 'lamp-on', 'letter-focused');
+    if (lbSwitch) lbSwitch.classList.remove('is-off');
+    lb.classList.add('is-open');
+    playMechanicalClick();
+    setLightboxFilter(true);
+    requestAnimationFrame(() => {
+      lb.classList.add('lamp-flicker');
+      if (!loupeCloneBuilt) buildLoupeClone();
+      else syncLoupeLens();
+    });
+    setTimeout(() => {
+      if (lbOpen) {
+        lb.classList.remove('lamp-flicker');
+        lb.classList.add('lamp-on');
+      }
+    }, 940);
+  }
+
+  function closeLightbox2023() {
+    if (!lb || !lbOpen) return;
+    lbOpen = false;
+    playMechanicalClick();
+    if (lbSwitch) lbSwitch.classList.add('is-off');
+    lb.classList.add('is-powering-off');
+    lb.classList.remove('lamp-on', 'lamp-flicker', 'letter-focused');
+    if (lbInspect) lbInspect.classList.remove('is-open');
+    setLightboxFilter(false);
+    setTimeout(() => {
+      lb.classList.remove('is-open', 'is-powering-off');
+    }, 460);
+  }
+
+  if (lbSwitch) {
+    lbSwitch.addEventListener('click', e => {
+      e.stopPropagation();
+      closeLightbox2023();
+    });
+  }
+
+  // Draggable Vintage Brass Magnifying Glass
+  if (lbLoupe && lbGlass) {
+    let lDrag = null;
+    lbLoupe.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      lbLoupe.setPointerCapture(e.pointerId);
+      lbLoupe.classList.add('is-dragging');
+      const rect = lbGlass.getBoundingClientRect();
+      const curX = (loupePct.x / 100) * rect.width;
+      const curY = (loupePct.y / 100) * rect.height;
+      lDrag = { id: e.pointerId, offX: e.clientX - rect.left - curX, offY: e.clientY - rect.top - curY };
+    });
+    lbLoupe.addEventListener('pointermove', e => {
+      if (!lDrag || e.pointerId !== lDrag.id) return;
+      const rect = lbGlass.getBoundingClientRect();
+      const nx = Math.max(6, Math.min(94, ((e.clientX - rect.left - lDrag.offX) / rect.width) * 100));
+      const ny = Math.max(9, Math.min(91, ((e.clientY - rect.top - lDrag.offY) / rect.height) * 100));
+      loupePct = { x: nx, y: ny };
+      lbLoupe.style.left = nx + '%';
+      lbLoupe.style.top = ny + '%';
+      syncLoupeLens();
+    });
+    const endLoupe = () => { lDrag = null; lbLoupe.classList.remove('is-dragging'); };
+    lbLoupe.addEventListener('pointerup', endLoupe);
+    lbLoupe.addEventListener('pointercancel', endLoupe);
+  }
+
+  window.addEventListener('resize', () => { if (lbOpen) syncLoupeLens(); });
+
+  // Semi-Transparent Vellum Handwritten Diary Center-Reading Toggle
+  if (lbVellum && lb) {
+    lbVellum.addEventListener('click', e => {
+      e.stopPropagation();
+      lb.classList.toggle('letter-focused');
+    });
+    lbGlass.addEventListener('click', e => {
+      if (lb.classList.contains('letter-focused') && !lbVellum.contains(e.target)) {
+        lb.classList.remove('letter-focused');
+      }
+    });
+  }
+
+  // 3-frame B&W micro-sequence hover highlight
+  const bwStrip = $('lb23-bw-strip');
+  if (bwStrip) {
+    const cells = Array.from(bwStrip.querySelectorAll('.lb23-frame-cell'));
+    cells.forEach((cell, idx) => {
+      cell.addEventListener('mouseenter', () => {
+        cells.forEach((c2, j) => c2.classList.toggle('seq-active', j <= idx));
+      });
+    });
+    bwStrip.addEventListener('mouseleave', () => {
+      cells.forEach(c2 => c2.classList.remove('seq-active'));
+    });
+  }
+
+  // Click any photo on lightbox to enlarge, click enlarged photo to flip for back note
+  if (lbGlass && lbInspect && lbFlipCard) {
+    lbGlass.querySelectorAll('[data-lb-photo]').forEach(el => {
+      el.addEventListener('click', e => {
+        if (lb.classList.contains('letter-focused')) return;
+        e.stopPropagation();
+        const img = el.querySelector('img');
+        if (!img) return;
+        $('lb23-inspect-img').src = img.src;
+        $('lb23-back-meta').textContent = el.dataset.date || '2023 · ARCHIVE';
+        $('lb23-back-note').textContent = el.dataset.note || '';
+        $('lb23-back-sub').textContent = el.dataset.sub || '';
+        lbFlipCard.classList.remove('is-flipped');
+        lbInspect.classList.add('is-open');
+        lbInspect.setAttribute('aria-hidden', 'false');
+      });
+    });
+    lbFlipCard.addEventListener('click', e => {
+      e.stopPropagation();
+      lbFlipCard.classList.toggle('is-flipped');
+    });
+    lbInspect.addEventListener('click', () => {
+      lbInspect.classList.remove('is-open');
+      lbInspect.setAttribute('aria-hidden', 'true');
+    });
+  }
+
+  // Cleanly reset BGM & Lightbox on page turns / projector / book close / Escape
+  ['page-turn-start', 'projector-start', 'book-closed'].forEach(name => {
+    window.addEventListener('scrapbook:' + name, () => {
+      stopAll();
+      drag = null;
+      burn = 0;
+      clouds = [];
+      if (c) c.hidden = true;
+      if (lbOpen) closeLightbox2023();
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (lbInspect && lbInspect.classList.contains('is-open')) {
+        lbInspect.classList.remove('is-open');
+      } else if (lb && lb.classList.contains('letter-focused')) {
+        lb.classList.remove('letter-focused');
+      } else if (lbOpen) {
+        closeLightbox2023();
+      }
+    }
+  });
+  window.openLightbox2023 = openLightbox2023;
+  wake();
+})();
 </script>
+
 </body>
 </html>
