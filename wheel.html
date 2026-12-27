@@ -5615,6 +5615,32 @@
             img.src=piece(img.dataset.piece);
             return img.decode();
           }));
+          if(key==='2023' && layer && !layer.querySelector('.paper-repair')){
+            // The original scan includes the old seal. Extend the adjacent blank
+            // paper across it, keeping the flag, gutter and frame untouched.
+            const scan=layer.querySelector('.spread-img'), W=scan.naturalWidth,H=scan.naturalHeight;
+            const patch=document.createElement('canvas'),g=patch.getContext('2d');
+            const x0=Math.round(W*.525),y0=Math.round(H*.799);
+            const w=patch.width=Math.ceil(W*.098),h=patch.height=Math.ceil(H*.158);
+            const strip=Math.round(W*.014);
+            g.drawImage(scan,Math.round(W*.514),y0,strip,h,0,0,strip,h);
+            const src=g.getImageData(0,0,strip,h).data,buf=g.createImageData(w,h);
+            let seed=814;
+            for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+              const u=(x/w-.5),v=(y/h-.5);
+              const r=Math.hypot(u*2,v*2);
+              seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+              const sample=4*(y*strip+(seed>>>8)%strip),dst=4*(y*w+x);
+              const tone=3*Math.sin(4*u+1)-2*v;
+              for(let k=0;k<3;k++)buf.data[dst+k]=src[sample+k]+tone;
+              buf.data[dst+3]=255*Math.max(0,Math.min(1,(1-r)*10));
+            }
+            g.putImageData(buf,0,0);
+            const repair=new Image();
+            repair.className='paper-repair';repair.alt='';
+            repair.style.cssText='position:absolute;pointer-events:none;left:'+100*x0/W+'%;top:'+100*y0/H+'%;width:'+100*w/W+'%;height:'+100*h/H+'%';
+            repair.src=patch.toDataURL();await repair.decode();scan.after(repair);
+          }
           if(layer){
             for(const [id,reel] of Object.entries(REELS)){
               const year = id.includes('_') ? '20'+id.slice(4,6) : '2023';
