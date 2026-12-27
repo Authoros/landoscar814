@@ -3416,7 +3416,7 @@
 #easter-wax{display:none!important}
 #tyre{position:absolute;left:52.7%;top:78.7%;width:9.15%;aspect-ratio:1;z-index:29;cursor:grab;background:none;padding:0;border:none;border-radius:50%;touch-action:none;user-select:none;filter:drop-shadow(.45px 1px .65px #34210f52);transition:scale .24s,filter .24s}
 #tyre:hover,#tyre:focus-visible{scale:1.055;filter:drop-shadow(1px 2px 1.2px #29150455)}
-#tyre:active{cursor:grabbing}#tyre svg{width:60%;height:auto;margin:auto;display:block;pointer-events:none;filter:sepia(.27) saturate(.79) contrast(1.09)}
+#tyre:active{cursor:grabbing}#tyre svg{transform:rotate(-12deg);transform-origin:center;width:60%;height:auto;margin:auto;display:block;pointer-events:none;filter:sepia(.27) saturate(.79) contrast(1.09)}
 #proof{position:absolute;left:41.2%;bottom:23%;width:29%;aspect-ratio:1.15;background:#f9efd6;padding:.6%;border:0;box-shadow:0 9px 20px #24150669;transform:rotate(-8deg) translateY(12%) scale(.9);opacity:0;visibility:hidden;z-index:28;transition:opacity .48s,transform .65s,visibility .5s;cursor:pointer}
 #proof.show{opacity:1;visibility:visible;transform:rotate(-5deg)}
 #proof img{width:100%;height:90%;object-fit:contain;background:radial-gradient(#946447,#36291f);filter:sepia(.25);display:block}
@@ -8276,7 +8276,7 @@
 (()=>{
 const $=id=>document.getElementById(id),w=$('tyre'),disc=$('disc'),pic=$('proof'),c=$('mist'),g=c.getContext('2d'),song=new Audio('media/paddock23.wav'),motor=new Audio($('audio-f1-roar').src),tau=Math.PI*2,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 song.loop=true;song.volume=.68;motor.volume=.27;
-let drag,angle=-.16,pos=0,v=0,last=0,raf=0,burn=0,shown=false,clouds=[],fog,fade;
+let drag,angle=0,pos=0,v=0,last=0,raf=0,burn=0,shown=false,clouds=[],fog,fade;
 function texture(){
  let a=document.createElement('canvas');a.width=a.height=256;let h=a.getContext('2d'),im=h.createImageData(256,256),r=Float32Array.from({length:65536},()=>Math.random());
  const mix=(a,b,t)=>a+(b-a)*t*t*(3-2*t),val=(i,j)=>r[(i&255)+256*(j&255)];
