@@ -3353,6 +3353,7 @@
   </style>
 </head>
 <body class="year-2026">
+<div id="paper-boot" style="position:fixed;inset:0;z-index:2147483646;background:#eae3d5;pointer-events:none"></div>
   <div id="ambient-bg"></div>
   <div id="darkroom-vignette"></div>
   <div id="grain-overlay"></div>
@@ -4233,7 +4234,7 @@
       const URL_PARAMS = new URLSearchParams(window.location.search || '');
       const DEMO_CONFIG = {
         enabled: URL_PARAMS.get('demo') === 'true' || URL_PARAMS.get('demo') === '1',
-        initialYear: URL_PARAMS.get('year') || null,
+        initialYear: ['1','true'].includes(URL_PARAMS.get('demo')) ? URL_PARAMS.get('year') : null,
         hideHud: URL_PARAMS.get('hideHud') === 'true' || URL_PARAMS.get('hud') === 'false',
         muted: URL_PARAMS.get('mute') === 'true' || URL_PARAMS.get('muted') === 'true',
         darkroom: URL_PARAMS.get('darkroom') === 'true',
@@ -9759,8 +9760,9 @@
 
 <script>
 (()=>{
+document.getElementById("paper-boot")?.remove();
 const params=new URLSearchParams(location.search);
-if (/^202[3-6]$/.test(params.get('year')) || params.get('wrap')==='0'||['1','true'].includes(params.get('demo'))) return;
+if (['1','true'].includes(params.get('demo'))) return;
 const host=document.createElement('div');
 host.style.cssText='position:fixed;inset:0;z-index:2147483647;isolation:isolate';
 const root=host.attachShadow({mode:'open'});
